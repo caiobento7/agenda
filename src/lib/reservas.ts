@@ -242,6 +242,7 @@ export type ResultadoConfirmacao =
   | "confirmada"
   | "ja_processado"
   | "conflito"
+  | "cancelada"
   | "nao_aprovado"
   | "desconhecido"
   | "valor_divergente";
@@ -283,6 +284,10 @@ export async function confirmarPagamento(provedorId: string, agora = new Date())
 
     const [reserva] = await tx.select().from(schema.reservas).where(eq(schema.reservas.id, pagamento.reservaId)).for("update");
     if (reserva.status === "confirmada") return "ja_processado";
+    // Só reserva que ainda esperava o Pix pode ser confirmada. Se o dono cancelou (ou ela já virou
+    // conflito), o pagamento fica registrado como pago para o sinal ser devolvido, e a reserva
+    // continua como está.
+    if (reserva.status !== "pendente" && reserva.status !== "expirada") return "cancelada";
 
     // Se o Pix caiu depois do prazo, o horário pode ter sido pego por outra pessoa. O savepoint
     // deixa a constraint de sobreposição falhar sem perder o registro do pagamento.
@@ -309,6 +314,9 @@ export async function confirmarPagamento(provedorId: string, agora = new Date())
   }
   if (resultado === "conflito") {
     console.warn(`Pix ${provedorId} pago depois que o horário foi ocupado: o sinal precisa ser devolvido.`);
+  }
+  if (resultado === "cancelada") {
+    console.warn(`Pix ${provedorId} pago para uma reserva cancelada: o sinal precisa ser devolvido.`);
   }
   return resultado;
 }

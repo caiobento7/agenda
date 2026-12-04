@@ -4,6 +4,7 @@ import { codigoPg, comoNegocio, schema } from "../src/db/index.ts";
 import { caixaDeSaida } from "../src/lib/email.ts";
 import { usarProvedor } from "../src/lib/pagamentos/index.ts";
 import { provedorSimulado, simularPagamento } from "../src/lib/pagamentos/simulado.ts";
+import { cancelarReserva } from "../src/lib/painel.ts";
 import { agendaPublica, confirmarPagamento, criarReserva, enviarLembretes, ErroReserva } from "../src/lib/reservas.ts";
 import { AGORA, as, bancoLimpo, minutosDepois, negocioDeTeste, pagamentoDa, provedorFalso, reservaPorId, TERCA } from "./ajuda.ts";
 
@@ -214,6 +215,18 @@ describe("confirmação do pagamento (webhook)", () => {
 
     expect((await reservaPorId(id)).status).toBe("conflito");
     expect((await pagamentoDa(id)).status).toBe("pago");
+  });
+
+  it("Pix pago depois que o dono cancelou não ressuscita a reserva", async () => {
+    const { id } = await reservar(as("10:00"));
+    await cancelarReserva(ctx.negocio.id, id);
+
+    pix.pagar("pag_1");
+    expect(await confirmarPagamento("pag_1", minutosDepois(AGORA, 5))).toBe("cancelada");
+
+    expect((await reservaPorId(id)).status).toBe("cancelada");
+    expect((await pagamentoDa(id)).status).toBe("pago");
+    expect(await confirmarPagamento("pag_1", minutosDepois(AGORA, 6))).toBe("ja_processado");
   });
 
   it("fluxo completo com o provedor simulado", async () => {
