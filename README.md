@@ -71,7 +71,7 @@ O Pix começa no **modo simulado**: a página do pagamento mostra o botão "Simu
 ## Testes
 
 ```bash
-npm test          # 60 testes (Vitest): regra de agenda, fuso, reservas, Pix, RLS, lembretes, conta
+npm test          # 61 testes (Vitest): regra de agenda, fuso, reservas, Pix, RLS, lembretes, conta
 npm run test:e2e  # Playwright: fluxo completo no navegador, no computador e no celular
 ```
 
