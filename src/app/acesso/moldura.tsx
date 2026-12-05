@@ -61,9 +61,9 @@ function Ilustracao() {
 export function MolduraAcesso({ titulo, subtitulo, children }: { titulo: string; subtitulo: string; children: React.ReactNode }) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-marca-forte via-marca to-teal-500 p-12 text-white lg:flex lg:flex-col">
+      <aside className="relative hidden overflow-hidden faixa-marca p-12 text-white lg:flex lg:flex-col">
         <Grade />
-        <div aria-hidden className="absolute -bottom-32 -left-24 size-96 rounded-full bg-teal-300/20 blur-3xl" />
+        <div aria-hidden className="absolute -bottom-32 -left-24 size-96 rounded-full bg-white/10 blur-3xl" />
         <div className="relative">
           <Logo claro />
         </div>

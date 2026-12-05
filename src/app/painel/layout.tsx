@@ -18,9 +18,9 @@ export default async function LayoutPainel({ children }: { children: React.React
 
   return (
     <div className="min-h-dvh bg-fundo">
-      <header className="relative overflow-hidden bg-gradient-to-br from-marca-forte via-marca to-teal-500 text-white">
+      <header className="relative overflow-hidden faixa-marca text-white">
         <Grade />
-        <div aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full bg-teal-300/25 blur-3xl" />
+        <div aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full bg-white/10 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-4 pb-5 pt-4">
           <div className="flex items-center justify-between gap-3">
             <Logo href="/painel" claro />

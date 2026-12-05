@@ -22,7 +22,7 @@ export default async function PaginaReserva({ params }: { params: Promise<{ slug
   return (
     <div className="min-h-dvh bg-fundo">
       <CabecalhoNegocio nome={negocio.nome} slug={slug} subtitulo="Sua reserva" />
-      <main className="relative mx-auto -mt-12 max-w-lg px-4 pb-16">
+      <main className="relative mx-auto mt-6 max-w-lg px-4 pb-16">
       <section className="cartao">
         <div className="flex items-start justify-between gap-3">
           <div>

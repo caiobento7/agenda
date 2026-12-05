@@ -2,13 +2,18 @@
 
 @theme {
   --font-sans: var(--fonte), ui-sans-serif, system-ui, sans-serif;
-  --color-marca: #0f766e;
-  --color-marca-forte: #115e59;
-  --color-marca-suave: #ccfbf1;
-  --color-tinta: #0f172a;
-  --color-apagado: #64748b;
-  --color-linha: #e2e8f0;
-  --color-fundo: #f8fafc;
+  --font-titulo: var(--fonte-titulo), var(--fonte), ui-sans-serif, system-ui, sans-serif;
+  --color-marca: #5b3fe6;
+  --color-marca-forte: #4527c4;
+  --color-marca-viva: #8a63ff;
+  --color-marca-suave: #efebff;
+  --color-pix: #1fa595;
+  --color-pix-suave: #e3f6f3;
+  --color-pix-forte: #12796d;
+  --color-tinta: #16142b;
+  --color-apagado: #6b6880;
+  --color-linha: #e7e5f0;
+  --color-fundo: #f6f5fb;
 }
 
 body {
@@ -16,14 +21,21 @@ body {
   color: var(--color-tinta);
 }
 
+/* Faixa de destaque da marca: cabeçalhos, capas e chamadas. */
+.faixa-marca {
+  background:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.18), transparent 40%),
+    linear-gradient(135deg, var(--color-marca-forte), var(--color-marca) 55%, var(--color-marca-viva));
+}
+
 .botao {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-marca px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-marca-forte focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-marca/20 transition hover:bg-marca-forte focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:opacity-50;
 }
 .botao-secundario {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca;
 }
 .campo {
-  @apply w-full rounded-lg border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-2 focus:ring-marca/20;
+  @apply w-full rounded-xl border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-4 focus:ring-marca/10;
 }
 .rotulo {
   @apply mb-1 block text-sm font-medium text-tinta;

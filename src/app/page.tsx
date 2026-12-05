@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { Grade, Logo } from "@/components/ui";
+import { SeloPix } from "@/components/negocio";
+import { Logo } from "@/components/ui";
 import { DEMO } from "@/lib/demonstracao";
 
 const recursos = [
   {
     titulo: "Sinal via Pix",
     texto: "O cliente garante o horário pagando o sinal. Acabou o furo de quem marca e não aparece.",
-    icone: "M12 3v18M7 8l5-5 5 5M5 21h14",
+    icone: "M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
   },
   {
-    titulo: "Sem horário duplicado",
-    texto: "Duas pessoas no mesmo horário ao mesmo tempo? O banco de dados deixa só uma passar.",
+    titulo: "Nenhum horário duplicado",
+    texto: "Dois clientes no mesmo horário ao mesmo tempo? Só um consegue reservar, sempre.",
     icone: "M3 9.5h18M8 2.5v4M16 2.5v4M5.5 4.5h13A2.5 2.5 0 0 1 21 7v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18V7a2.5 2.5 0 0 1 2.5-2.5ZM9 14.5l2 2 4-4",
   },
   {
@@ -18,181 +19,259 @@ const recursos = [
     texto: "Confirmação na hora e lembrete por e-mail um dia antes do atendimento.",
     icone: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   },
+  {
+    titulo: "Seu expediente, do seu jeito",
+    texto: "Turnos, intervalo entre atendimentos, antecedência mínima e dias de folga.",
+    icone: "M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z",
+  },
+  {
+    titulo: "Painel com a agenda do dia",
+    texto: "Veja quem vem, quanto já entrou de sinal e bloqueie horários em um clique.",
+    icone: "M3 3v18h18M7 15l4-4 3 3 5-6",
+  },
+  {
+    titulo: "Funciona no celular",
+    texto: "Seu cliente agenda pelo link do Instagram ou do WhatsApp, sem baixar nada.",
+    icone: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2",
+  },
 ];
 
 const passos = [
-  { titulo: "Crie sua agenda", texto: "Cadastre serviços, preços, sinal e o horário de atendimento." },
-  { titulo: "Mande o link", texto: "Coloque no Instagram e no WhatsApp: o cliente agenda sozinho." },
-  { titulo: "Receba o sinal", texto: "O Pix confirma a reserva e o horário aparece no seu painel." },
+  { titulo: "Crie sua agenda", texto: "Cadastre serviços, preços, valor do sinal e o seu horário de atendimento." },
+  { titulo: "Divulgue o link", texto: "Coloque na bio do Instagram e no WhatsApp. O cliente agenda sozinho." },
+  { titulo: "Receba o sinal", texto: "O Pix confirma a reserva na hora e o horário aparece no seu painel." },
 ];
 
-/** Prévia ilustrativa da página de agendamento, ao lado do título. */
+const publicos = ["Barbearias", "Salões e estúdios", "Personal trainers", "Estética", "Tatuadores", "Consultórios"];
+
+function Icone({ d, className = "size-5" }: { d: string; className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
+/** Prévia ilustrativa da página de agendamento, com as notificações que o dono recebe. */
 function Previa() {
   return (
     <div className="relative mx-auto w-full max-w-sm" aria-hidden>
-      <div className="rotate-1 rounded-3xl bg-white p-5 text-tinta shadow-2xl shadow-black/25">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-marca text-sm font-bold text-white">SE</span>
-          <div>
-            <p className="font-semibold leading-tight">Studio Exemplo</p>
-            <p className="text-xs text-apagado">Agende online em menos de um minuto</p>
+      <div className="overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-marca/20 ring-1 ring-linha">
+        <div className="faixa-marca h-20" />
+        <div className="px-5 pb-5">
+          <span className="-mt-7 grid size-14 place-items-center rounded-2xl bg-white p-1 shadow-md">
+            <span className="faixa-marca grid size-full place-items-center rounded-xl font-titulo text-lg font-extrabold text-white">SE</span>
+          </span>
+          <p className="mt-2 font-titulo text-lg font-bold leading-tight">Studio Exemplo</p>
+          <p className="text-xs text-apagado">Agende online em menos de um minuto</p>
+          <div className="mt-4 grid gap-2">
+            {[
+              ["Corte", "45 min", "R$ 60,00", false],
+              ["Corte + barba", "75 min", "R$ 90,00", true],
+            ].map(([nome, duracao, preco, ativo]) => (
+              <div
+                key={String(nome)}
+                className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm ${ativo ? "border-marca bg-marca-suave" : "border-linha"}`}
+              >
+                <span>
+                  <span className="block font-semibold">{nome}</span>
+                  <span className="text-xs text-apagado">{duracao}</span>
+                </span>
+                <span className="font-bold">{preco}</span>
+              </div>
+            ))}
           </div>
-        </div>
-        <div className="mt-4 rounded-xl border border-marca bg-marca-suave/50 px-3 py-2.5">
-          <div className="flex items-center justify-between text-sm">
-            <span className="font-semibold">Corte + barba</span>
-            <span className="font-bold">R$ 90,00</span>
+          <div className="mt-3 grid grid-cols-4 gap-1.5">
+            {["09:00", "09:30", "10:30", "11:00"].map((h) => (
+              <span
+                key={h}
+                className={`rounded-full border py-1 text-center text-[11px] font-semibold ${h === "10:30" ? "border-marca bg-marca text-white" : "border-linha text-apagado"}`}
+              >
+                {h}
+              </span>
+            ))}
           </div>
-          <p className="mt-0.5 text-xs text-apagado">75 min · sinal de R$ 30,00 via Pix</p>
+          <p className="mt-4 rounded-full bg-marca py-2.5 text-center text-sm font-semibold text-white">Reservar e pagar sinal de R$ 30,00</p>
         </div>
-        <div className="mt-3 flex gap-1.5">
-          {[
-            ["SEX", "13"],
-            ["SÁB", "14"],
-            ["TER", "17"],
-            ["QUA", "18"],
-          ].map(([s, d], i) => (
-            <span
-              key={d}
-              className={`flex flex-1 flex-col items-center rounded-lg border py-1.5 ${i === 1 ? "border-marca bg-marca text-white" : "border-linha"}`}
-            >
-              <span className="text-[9px] font-medium opacity-80">{s}</span>
-              <span className="text-sm font-bold">{d}</span>
-            </span>
-          ))}
-        </div>
-        <div className="mt-3 grid grid-cols-4 gap-1.5">
-          {["09:00", "09:30", "10:30", "11:00", "13:00", "14:15", "15:00", "16:30"].map((h) => (
-            <span
-              key={h}
-              className={`rounded-md border py-1 text-center text-[11px] font-semibold ${h === "10:30" ? "border-marca bg-marca text-white" : "border-linha text-apagado"}`}
-            >
-              {h}
-            </span>
-          ))}
-        </div>
-        <p className="mt-4 rounded-lg bg-marca py-2.5 text-center text-sm font-semibold text-white">Reservar e pagar sinal de R$ 30,00</p>
       </div>
-      <div className="absolute -bottom-14 -left-4 -rotate-3 rounded-2xl bg-white px-4 py-3 text-tinta shadow-xl shadow-black/20 sm:-left-12">
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-full bg-emerald-600 text-white">✓</span>
-          <div>
-            <p className="text-xs text-apagado">Pix recebido</p>
-            <p className="text-sm font-bold">Reserva confirmada</p>
-          </div>
+
+      <div className="absolute -right-3 -top-7 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-marca/15 ring-1 ring-linha sm:-right-10">
+        <span className="grid size-9 place-items-center rounded-full bg-pix text-white">
+          <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor">
+            <path d="M8 1.2 14.8 8 8 14.8 1.2 8Z" />
+          </svg>
+        </span>
+        <div>
+          <p className="text-xs text-apagado">Pix recebido</p>
+          <p className="text-sm font-bold">+ R$ 30,00</p>
+        </div>
+      </div>
+      <div className="absolute -bottom-7 -left-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-marca/15 ring-1 ring-linha sm:-left-12">
+        <span className="grid size-9 place-items-center rounded-full bg-marca-suave text-marca">
+          <Icone d="M20 6 9 17l-5-5" className="size-4" />
+        </span>
+        <div>
+          <p className="text-xs text-apagado">Reserva confirmada</p>
+          <p className="text-sm font-bold">Sáb, 10:30 · Corte + barba</p>
         </div>
       </div>
     </div>
   );
 }
 
+function Navegacao() {
+  return (
+    <nav className="sticky top-0 z-20 border-b border-linha/70 bg-white/85 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <Logo />
+        <div className="hidden items-center gap-7 text-sm font-medium text-apagado md:flex">
+          <a href="#recursos" className="transition hover:text-tinta">
+            Recursos
+          </a>
+          <a href="#como-funciona" className="transition hover:text-tinta">
+            Como funciona
+          </a>
+          <Link href={`/${DEMO.slug}`} className="transition hover:text-tinta">
+            Exemplo
+          </Link>
+        </div>
+        <div className="flex items-center gap-2">
+          <Link href="/entrar" className="rounded-xl px-3 py-2 text-sm font-semibold text-tinta transition hover:bg-fundo">
+            Entrar
+          </Link>
+          <Link href="/cadastro" className="botao">
+            Criar agenda
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
 export default function Inicio() {
   return (
-    <div className="min-h-dvh bg-fundo">
-      <header className="relative overflow-hidden bg-gradient-to-br from-marca-forte via-marca to-teal-500 text-white">
-        <Grade />
-        <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-teal-300/25 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-40 -left-20 size-96 rounded-full bg-teal-900/30 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <nav className="flex items-center justify-between py-5">
-            <Logo claro />
-            <div className="flex items-center gap-2">
-              <Link href="/entrar" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10">
-                Entrar
-              </Link>
-              <Link href="/cadastro" className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-marca-forte shadow-sm transition hover:bg-teal-50">
-                Criar agenda
-              </Link>
-            </div>
-          </nav>
+    <div className="min-h-dvh bg-white">
+      <Navegacao />
 
-          <div className="grid items-center gap-14 pb-24 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-16">
-            <div>
-              <p className="mb-5 inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">
-                Para barbearias, estúdios e personal trainers
-              </p>
-              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-                Sua página de agendamento, com sinal via Pix
-              </h1>
-              <p className="mt-5 max-w-xl text-lg text-white/85">
-                O cliente escolhe o serviço e o horário, paga o sinal e recebe a confirmação. Você só abre o painel para ver a agenda do dia.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={`/${DEMO.slug}`} className="rounded-xl bg-white px-6 py-3.5 font-semibold text-marca-forte shadow-lg shadow-black/15 transition hover:-translate-y-0.5 hover:bg-teal-50">
-                  Ver página de exemplo
-                </Link>
-                <Link href="/cadastro" className="rounded-xl px-6 py-3.5 font-semibold text-white ring-1 ring-white/40 transition hover:bg-white/10">
-                  Criar a minha
-                </Link>
-              </div>
-              <p className="mt-6 text-sm text-white/70">Na demonstração o Pix é simulado: nada é cobrado.</p>
+      <header className="relative overflow-hidden">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_20%,rgb(138_99_255/0.16),transparent_70%)]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-14 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+          <div>
+            <SeloPix texto="Sinal via Pix confirmado na hora" />
+            <h1 className="mt-5 font-titulo text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              Agenda cheia e cliente que{" "}
+              <span className="bg-gradient-to-r from-marca to-marca-viva bg-clip-text text-transparent">aparece.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-apagado">
+              Sua página de agendamento online: o cliente escolhe o serviço e o horário, paga o sinal via Pix e recebe a confirmação. Você só
+              abre o painel para ver o dia.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/cadastro" className="botao !px-6 !py-3.5 text-base shadow-lg shadow-marca/25">
+                Criar minha agenda
+              </Link>
+              <Link href={`/${DEMO.slug}`} className="botao-secundario !px-6 !py-3.5 text-base">
+                Ver página de exemplo
+              </Link>
             </div>
-            <Previa />
+            <ul className="mt-8 grid gap-2 text-sm text-apagado sm:grid-cols-2">
+              {["Pronta para Instagram e WhatsApp", "Pix confirmado automaticamente", "Lembrete por e-mail", "Na demonstração, nada é cobrado"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span className="grid size-5 place-items-center rounded-full bg-marca-suave text-marca">
+                    <Icone d="M20 6 9 17l-5-5" className="size-3" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
+          <Previa />
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5">
-        <section className="relative -mt-12 grid gap-4 sm:grid-cols-3" aria-label="Recursos">
-          {recursos.map((r) => (
-            <div key={r.titulo} className="cartao">
-              <span className="grid size-11 place-items-center rounded-xl bg-marca-suave text-marca">
-                <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={r.icone} />
-                </svg>
-              </span>
-              <h2 className="mt-4 font-semibold">{r.titulo}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-apagado">{r.texto}</p>
-            </div>
+      <section className="border-y border-linha bg-fundo py-6" aria-label="Para quem é">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 text-sm font-semibold text-apagado">
+          <span className="text-xs uppercase tracking-wider">Feito para</span>
+          {publicos.map((p) => (
+            <span key={p} className="font-titulo text-base text-tinta/70">
+              {p}
+            </span>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section className="py-20" aria-labelledby="como-funciona">
-          <p className="text-center text-sm font-semibold uppercase tracking-wider text-marca">Como funciona</p>
-          <h2 id="como-funciona" className="mt-2 text-center text-3xl font-bold tracking-tight">
-            Do link ao Pix em três passos
+      <main>
+        <section id="recursos" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24" aria-labelledby="titulo-recursos">
+          <p className="text-sm font-semibold uppercase tracking-wider text-marca">Recursos</p>
+          <h2 id="titulo-recursos" className="mt-2 max-w-2xl font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Tudo para parar de perder horário
           </h2>
-          <ol className="mt-10 grid gap-6 sm:grid-cols-3">
-            {passos.map((p, i) => (
-              <li key={p.titulo} className="relative text-center">
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-gradient-to-br from-marca to-marca-forte text-lg font-bold text-white shadow-lg shadow-marca/30">
-                  {i + 1}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {recursos.map((r) => (
+              <div key={r.titulo} className="rounded-3xl border border-linha bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-marca/10">
+                <span className="grid size-12 place-items-center rounded-2xl bg-marca-suave text-marca">
+                  <Icone d={r.icone} />
                 </span>
-                <h3 className="mt-4 font-semibold">{p.titulo}</h3>
-                <p className="mx-auto mt-1.5 max-w-xs text-sm text-apagado">{p.texto}</p>
-              </li>
+                <h3 className="mt-5 font-titulo text-lg font-bold">{r.titulo}</h3>
+                <p className="mt-2 leading-relaxed text-apagado">{r.texto}</p>
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section className="relative mb-16 overflow-hidden rounded-3xl bg-gradient-to-br from-marca-forte via-marca to-teal-500 px-6 py-12 text-center text-white sm:px-12">
-          <Grade />
-          <div className="relative">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Experimente como cliente e como dono</h2>
-            <p className="mx-auto mt-3 max-w-xl text-white/85">
-              Faça uma reserva na página de exemplo e depois entre no painel com {DEMO.email} / {DEMO.senha}.
-            </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href={`/${DEMO.slug}`} className="rounded-xl bg-white px-6 py-3 font-semibold text-marca-forte shadow-lg shadow-black/15 transition hover:bg-teal-50">
-                Agendar como cliente
-              </Link>
-              <Link href="/entrar" className="rounded-xl px-6 py-3 font-semibold ring-1 ring-white/40 transition hover:bg-white/10">
-                Entrar no painel
-              </Link>
+        <section id="como-funciona" className="scroll-mt-20 bg-fundo py-24" aria-labelledby="titulo-como">
+          <div className="mx-auto max-w-6xl px-5">
+            <p className="text-center text-sm font-semibold uppercase tracking-wider text-marca">Como funciona</p>
+            <h2 id="titulo-como" className="mt-2 text-center font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Do link ao Pix em três passos
+            </h2>
+            <ol className="mt-12 grid gap-5 sm:grid-cols-3">
+              {passos.map((p, i) => (
+                <li key={p.titulo} className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-linha">
+                  <span className="font-titulo text-5xl font-extrabold text-marca/20">0{i + 1}</span>
+                  <h3 className="mt-3 font-titulo text-lg font-bold">{p.titulo}</h3>
+                  <p className="mt-2 leading-relaxed text-apagado">{p.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-24">
+          <div className="faixa-marca relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-white sm:px-12">
+            <span aria-hidden className="absolute -left-16 -top-16 size-64 rounded-full border-[32px] border-white/10" />
+            <div className="relative">
+              <h2 className="font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">Experimente como cliente e como dono</h2>
+              <p className="mx-auto mt-4 max-w-xl text-white/85">
+                Faça uma reserva na página de exemplo e depois entre no painel com <strong>{DEMO.email}</strong> / <strong>{DEMO.senha}</strong>.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href={`/${DEMO.slug}`} className="rounded-xl bg-white px-6 py-3.5 font-semibold text-marca shadow-lg shadow-black/10 transition hover:-translate-y-0.5">
+                  Agendar como cliente
+                </Link>
+                <Link href="/entrar" className="rounded-xl px-6 py-3.5 font-semibold ring-1 ring-white/50 transition hover:bg-white/10">
+                  Entrar no painel
+                </Link>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-linha bg-white py-6 text-center text-sm text-apagado">
-        Projeto de portfólio de{" "}
-        <a href="https://caiobento.vercel.app" className="font-medium text-marca hover:underline">
-          Caio Bento
-        </a>{" "}
-        ·{" "}
-        <a href="https://github.com/caiobento7/agenda" className="font-medium text-marca hover:underline">
-          código no GitHub
-        </a>
+      <footer className="border-t border-linha py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-sm text-apagado">
+          <Logo />
+          <p>
+            Projeto de portfólio de{" "}
+            <a href="https://caiobento.vercel.app" className="font-medium text-marca hover:underline">
+              Caio Bento
+            </a>{" "}
+            ·{" "}
+            <a href="https://github.com/caiobento7/agenda" className="font-medium text-marca hover:underline">
+              código no GitHub
+            </a>
+          </p>
+        </div>
       </footer>
     </div>
   );
