@@ -3,17 +3,20 @@
 @theme {
   --font-sans: var(--fonte), ui-sans-serif, system-ui, sans-serif;
   --font-titulo: var(--fonte-titulo), var(--fonte), ui-sans-serif, system-ui, sans-serif;
-  --color-marca: #5b3fe6;
-  --color-marca-forte: #4527c4;
-  --color-marca-viva: #8a63ff;
-  --color-marca-suave: #efebff;
+  /* Marcaí, paleta Tangerina. O laranja é para preenchimento com texto carvão por cima
+     (branco sobre ele dá 3,1:1); texto e ícone laranja sobre fundo claro usam marca-forte. */
+  --color-marca: #ff5b14;
+  --color-marca-forte: #b83a06;
+  --color-marca-viva: #ff8a4c;
+  --color-marca-suave: #ffe3d3;
+  --color-sobre-marca: #1c1210;
   --color-pix: #1fa595;
   --color-pix-suave: #e3f6f3;
   --color-pix-forte: #12796d;
-  --color-tinta: #16142b;
-  --color-apagado: #6b6880;
-  --color-linha: #e7e5f0;
-  --color-fundo: #f6f5fb;
+  --color-tinta: #1c1210;
+  --color-apagado: #6b5a53;
+  --color-linha: #f0e2d9;
+  --color-fundo: #fff7f2;
 }
 
 body {
@@ -21,25 +24,40 @@ body {
   color: var(--color-tinta);
 }
 
-/* Faixa de destaque da marca: cabeçalhos, capas e chamadas. */
-.faixa-marca {
-  background:
-    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.18), transparent 40%),
-    linear-gradient(135deg, var(--color-marca-forte), var(--color-marca) 55%, var(--color-marca-viva));
-}
+/* Classes de componente na camada "components": assim os utilitários do Tailwind (pl-10, pr-12...)
+   ainda conseguem ajustar um campo ou botão. Fora de camada, elas ganhariam de qualquer utilitário. */
+@layer components {
+  /* Faixa de destaque da marca: cabeçalhos, capas e chamadas. */
+  .faixa-marca {
+    background:
+      radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.22), transparent 40%),
+      linear-gradient(135deg, var(--color-marca), var(--color-marca) 50%, var(--color-marca-viva));
+  }
 
-.botao {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-marca/20 transition hover:bg-marca-forte focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:opacity-50;
-}
-.botao-secundario {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca;
-}
-.campo {
-  @apply w-full rounded-xl border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-4 focus:ring-marca/10;
-}
-.rotulo {
-  @apply mb-1 block text-sm font-medium text-tinta;
-}
-.cartao {
-  @apply rounded-2xl border border-linha bg-white p-5 shadow-sm sm:p-6;
+  .botao {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 text-sm font-bold text-sobre-marca shadow-sm shadow-marca/25 transition hover:bg-marca-viva focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-50;
+  }
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca-forte;
+  }
+  .campo {
+    @apply w-full rounded-xl border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-4 focus:ring-marca/15;
+  }
+  .rotulo {
+    @apply mb-1 block text-sm font-medium text-tinta;
+  }
+  .cartao {
+    @apply rounded-2xl border border-linha bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  /* Campo numérico sem as setinhas do navegador: elas ficavam por cima da unidade ("min", "h"). */
+  .campo[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .campo[type="number"]::-webkit-inner-spin-button,
+  .campo[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }

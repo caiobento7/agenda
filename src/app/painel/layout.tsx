@@ -36,15 +36,15 @@ export default async function LayoutPainel({ children }: { children: React.React
           <Logo href="/painel" />
         </div>
 
-        <div className="faixa-marca relative mt-6 overflow-hidden rounded-2xl p-4 text-white">
+        <div className="faixa-marca relative mt-6 overflow-hidden rounded-2xl p-4 text-sobre-marca">
           <div aria-hidden className="absolute -right-6 -top-6 size-20 rounded-full bg-white/10" />
           <div className="relative flex items-center gap-3">
             <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/20 font-titulo text-sm font-extrabold">
               {iniciais(negocio.nome)}
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">Seu negócio</p>
-              <p className="truncate font-titulo font-bold">{negocio.nome}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-sobre-marca/70">Seu negócio</p>
+              <p className="truncate text-base font-extrabold">{negocio.nome}</p>
             </div>
           </div>
           <Link
@@ -61,7 +61,7 @@ export default async function LayoutPainel({ children }: { children: React.React
         <NavLateral />
 
         <div className="mt-auto flex items-center gap-3 border-t border-linha px-2 pt-4">
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-marca-suave text-xs font-bold text-marca">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-marca-suave text-xs font-bold text-marca-forte">
             {iniciais(usuario.nome)}
           </span>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold">{usuario.nome}</p>
@@ -78,11 +78,11 @@ export default async function LayoutPainel({ children }: { children: React.React
         <header className="sticky top-0 z-20 border-b border-linha bg-white/90 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             <Link href="/painel" className="flex min-w-0 items-center gap-2.5">
-              <span aria-hidden className="faixa-marca grid size-9 shrink-0 place-items-center rounded-xl font-titulo text-xs font-extrabold text-white">
+              <span aria-hidden className="faixa-marca grid size-9 shrink-0 place-items-center rounded-xl font-titulo text-xs font-extrabold text-sobre-marca">
                 {iniciais(negocio.nome)}
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-titulo font-bold leading-tight">{negocio.nome}</span>
+                <span className="block truncate font-extrabold leading-tight">{negocio.nome}</span>
                 <span className="block text-xs text-apagado">Painel</span>
               </span>
             </Link>

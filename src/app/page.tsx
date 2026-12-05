@@ -60,7 +60,7 @@ function Previa() {
         <div className="faixa-marca h-20" />
         <div className="px-5 pb-5">
           <span className="-mt-7 grid size-14 place-items-center rounded-2xl bg-white p-1 shadow-md">
-            <span className="faixa-marca grid size-full place-items-center rounded-xl font-titulo text-lg font-extrabold text-white">SE</span>
+            <span className="faixa-marca grid size-full place-items-center rounded-xl font-titulo text-lg font-extrabold text-sobre-marca">SE</span>
           </span>
           <p className="mt-2 font-titulo text-lg font-bold leading-tight">Studio Exemplo</p>
           <p className="text-xs text-apagado">Agende online em menos de um minuto</p>
@@ -85,13 +85,13 @@ function Previa() {
             {["09:00", "09:30", "10:30", "11:00"].map((h) => (
               <span
                 key={h}
-                className={`rounded-full border py-1 text-center text-[11px] font-semibold ${h === "10:30" ? "border-marca bg-marca text-white" : "border-linha text-apagado"}`}
+                className={`rounded-full border py-1 text-center text-[11px] font-semibold ${h === "10:30" ? "border-marca bg-marca text-sobre-marca" : "border-linha text-apagado"}`}
               >
                 {h}
               </span>
             ))}
           </div>
-          <p className="mt-4 rounded-full bg-marca py-2.5 text-center text-sm font-semibold text-white">Reservar e pagar sinal de R$ 30,00</p>
+          <p className="mt-4 rounded-full bg-marca py-2.5 text-center text-sm font-bold text-sobre-marca">Reservar e pagar sinal de R$ 30,00</p>
         </div>
       </div>
 
@@ -107,7 +107,7 @@ function Previa() {
         </div>
       </div>
       <div className="absolute -bottom-7 -left-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-marca/15 ring-1 ring-linha sm:-left-12">
-        <span className="grid size-9 place-items-center rounded-full bg-marca-suave text-marca">
+        <span className="grid size-9 place-items-center rounded-full bg-marca-suave text-marca-forte">
           <Icone d="M20 6 9 17l-5-5" className="size-4" />
         </span>
         <div>
@@ -154,13 +154,13 @@ export default function Inicio() {
       <Navegacao />
 
       <header className="relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_20%,rgb(138_99_255/0.16),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_20%,rgb(255_91_20/0.14),transparent_70%)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-14 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
           <div>
             <SeloPix texto="Sinal via Pix confirmado na hora" />
             <h1 className="mt-5 font-titulo text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
               Agenda cheia e cliente que{" "}
-              <span className="bg-gradient-to-r from-marca to-marca-viva bg-clip-text text-transparent">aparece.</span>
+              <span className="bg-gradient-to-r text-marca-forte">aparece.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-apagado">
               Sua página de agendamento online: o cliente escolhe o serviço e o horário, paga o sinal via Pix e recebe a confirmação. Você só
@@ -177,7 +177,7 @@ export default function Inicio() {
             <ul className="mt-8 grid gap-2 text-sm text-apagado sm:grid-cols-2">
               {["Pronta para Instagram e WhatsApp", "Pix confirmado automaticamente", "Lembrete por e-mail", "Na demonstração, nada é cobrado"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-marca-suave text-marca">
+                  <span className="grid size-5 place-items-center rounded-full bg-marca-suave text-marca-forte">
                     <Icone d="M20 6 9 17l-5-5" className="size-3" />
                   </span>
                   {t}
@@ -202,14 +202,14 @@ export default function Inicio() {
 
       <main>
         <section id="recursos" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24" aria-labelledby="titulo-recursos">
-          <p className="text-sm font-semibold uppercase tracking-wider text-marca">Recursos</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-marca-forte">Recursos</p>
           <h2 id="titulo-recursos" className="mt-2 max-w-2xl font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
             Tudo para parar de perder horário
           </h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recursos.map((r) => (
               <div key={r.titulo} className="rounded-3xl border border-linha bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-marca/10">
-                <span className="grid size-12 place-items-center rounded-2xl bg-marca-suave text-marca">
+                <span className="grid size-12 place-items-center rounded-2xl bg-marca-suave text-marca-forte">
                   <Icone d={r.icone} />
                 </span>
                 <h3 className="mt-5 font-titulo text-lg font-bold">{r.titulo}</h3>
@@ -221,7 +221,7 @@ export default function Inicio() {
 
         <section id="como-funciona" className="scroll-mt-20 bg-fundo py-24" aria-labelledby="titulo-como">
           <div className="mx-auto max-w-6xl px-5">
-            <p className="text-center text-sm font-semibold uppercase tracking-wider text-marca">Como funciona</p>
+            <p className="text-center text-sm font-semibold uppercase tracking-wider text-marca-forte">Como funciona</p>
             <h2 id="titulo-como" className="mt-2 text-center font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
               Do link ao Pix em três passos
             </h2>
@@ -238,18 +238,18 @@ export default function Inicio() {
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-24">
-          <div className="faixa-marca relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-white sm:px-12">
+          <div className="faixa-marca relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-sobre-marca sm:px-12">
             <span aria-hidden className="absolute -left-16 -top-16 size-64 rounded-full border-[32px] border-white/10" />
             <div className="relative">
               <h2 className="font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">Experimente como cliente e como dono</h2>
-              <p className="mx-auto mt-4 max-w-xl text-white/85">
+              <p className="mx-auto mt-4 max-w-xl text-sobre-marca/85">
                 Faça uma reserva na página de exemplo e depois entre no painel com <strong>{DEMO.email}</strong> / <strong>{DEMO.senha}</strong>.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link href={`/${DEMO.slug}`} className="rounded-xl bg-white px-6 py-3.5 font-semibold text-marca shadow-lg shadow-black/10 transition hover:-translate-y-0.5">
+                <Link href={`/${DEMO.slug}`} className="rounded-xl bg-white px-6 py-3.5 font-semibold text-marca-forte shadow-lg shadow-black/10 transition hover:-translate-y-0.5">
                   Agendar como cliente
                 </Link>
-                <Link href="/entrar" className="rounded-xl px-6 py-3.5 font-semibold ring-1 ring-white/50 transition hover:bg-white/10">
+                <Link href="/entrar" className="rounded-xl px-6 py-3.5 font-semibold ring-2 ring-sobre-marca/70 transition hover:bg-white/15">
                   Entrar no painel
                 </Link>
               </div>
@@ -263,11 +263,11 @@ export default function Inicio() {
           <Logo />
           <p>
             Projeto de portfólio de{" "}
-            <a href="https://caiobento.vercel.app" className="font-medium text-marca hover:underline">
+            <a href="https://caiobento.vercel.app" className="font-medium text-marca-forte hover:underline">
               Caio Bento
             </a>{" "}
             ·{" "}
-            <a href="https://github.com/caiobento7/agenda" className="font-medium text-marca hover:underline">
+            <a href="https://github.com/caiobento7/agenda" className="font-medium text-marca-forte hover:underline">
               código no GitHub
             </a>
           </p>

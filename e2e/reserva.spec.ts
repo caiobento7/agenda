@@ -54,6 +54,7 @@ test("serviço sem sinal confirma na hora e o horário some da lista", async ({ 
 test("dono entra no painel e vê a reserva", async ({ page }) => {
   const email = `painel${unico()}@teste.dev`;
   await escolherHorario(page, "Barba");
+  const dia = new URL(page.url()).searchParams.get("data");
   await page.getByLabel("Nome").fill("Cliente do Painel");
   await page.getByLabel("E-mail").fill(email);
   await page.getByRole("button", { name: "Confirmar reserva" }).click();
@@ -64,6 +65,8 @@ test("dono entra no painel e vê a reserva", async ({ page }) => {
   await page.getByLabel("Senha").fill("demonstracao");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/painel$/);
+  // O painel mostra um dia por vez: abre o dia da reserva pela faixa de dias.
+  await page.goto(`/painel?dia=${dia}`);
   await expect(page.getByText(email)).toBeVisible();
 });
 

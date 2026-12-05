@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import Link from "next/link";
 import QRCode from "qrcode";
 import { formatarReais } from "@/lib/dinheiro";
 import { servicosDoNegocio } from "@/lib/painel";
@@ -7,8 +8,11 @@ import { exigirConta } from "@/lib/sessao";
 import { formatarDataLonga, instanteLocal, partesLocais, somarDias } from "@/lib/tempo";
 import { CabecalhoPagina, Indicador, type Linha, LinhaReserva, Semana, SuaPagina } from "./componentes";
 
+/** Dias que aparecem na faixa de escolha: duas semanas a partir de hoje. */
 const DIAS = 14;
 const DIAS_DA_SEMANA = 7;
+
+type Props = { searchParams: Promise<{ dia?: string }> };
 
 /** Endereço público do site: APP_URL quando configurado, senão o host desta requisição. */
 async function enderecoBase() {
@@ -37,8 +41,9 @@ function ListaDoDia({ titulo, id, linhas, fuso, proximaId }: { titulo: string; i
   );
 }
 
-export default async function Agenda() {
+export default async function Agenda({ searchParams }: Props) {
   const { negocio } = await exigirConta();
+  const { dia: diaPedido } = await searchParams;
   const fuso = negocio.fuso;
   const agora = new Date();
   const hoje = partesLocais(agora, fuso).data;
@@ -59,16 +64,20 @@ export default async function Agenda() {
   const noAtendimento = confirmadas.reduce((t, l) => t + (precoDe.get(l.reserva.servicoId) ?? 0) - l.reserva.sinalCentavos, 0);
   const deHoje = porDia.get(hoje) ?? [];
   const proxima = deHoje.find((l) => l.reserva.fim > agora && l.reserva.status !== "conflito");
-  const semana = Array.from({ length: DIAS_DA_SEMANA }, (_, i) => {
+  const periodo = Array.from({ length: DIAS }, (_, i) => {
     const data = somarDias(hoje, i);
     return { data, total: porDia.get(data)?.length ?? 0 };
   });
-  const naSemana = semana.reduce((t, d) => t + d.total, 0);
-  const seguintes = [...porDia].filter(([dia]) => dia !== hoje);
+  const naSemana = periodo.slice(0, DIAS_DA_SEMANA).reduce((t, d) => t + d.total, 0);
+  // Só aceita um dia da faixa; qualquer outra coisa na URL volta para hoje.
+  const dia = periodo.some((d) => d.data === diaPedido) ? diaPedido! : hoje;
+  const doDia = porDia.get(dia) ?? [];
+  const ehHoje = dia === hoje;
+  const tituloDoDia = formatarDataLonga(instanteLocal(dia, 12 * 60, fuso)!, fuso);
 
   const url = `${base}/${negocio.slug}`;
   const endereco = url.replace(/^https?:\/\//, "");
-  const qrCode = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#16142b", light: "#ffffff" } });
+  const qrCode = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#1c1210", light: "#ffffff" } });
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
@@ -82,30 +91,24 @@ export default async function Agenda() {
           <Indicador rotulo="No atendimento" valor={formatarReais(noAtendimento)} detalhe="a receber no balcão" />
         </div>
 
-        <Semana dias={semana} fuso={fuso} hoje={hoje} />
+        <Semana dias={periodo} fuso={fuso} hoje={hoje} selecionado={dia} />
 
-        <section aria-labelledby="titulo-hoje" className="grid gap-3">
-          <h2 id="titulo-hoje" className="font-titulo text-lg font-bold">
-            Hoje
-          </h2>
-          {deHoje.length > 0 ? (
-            <ListaDoDia titulo={formatarDataLonga(deHoje[0]!.reserva.inicio, fuso)} id={`dia-${hoje}`} linhas={deHoje} fuso={fuso} proximaId={proxima?.reserva.id} />
-          ) : (
-            <p className="rounded-3xl bg-white px-5 py-8 text-center text-sm text-apagado ring-1 ring-linha">Nenhum atendimento hoje.</p>
-          )}
-        </section>
-
-        <section aria-labelledby="titulo-proximos" className="grid gap-3">
-          <h2 id="titulo-proximos" className="font-titulo text-lg font-bold">
-            Próximos dias
-          </h2>
-          {seguintes.length > 0 ? (
-            seguintes.map(([dia, doDia]) => (
-              <ListaDoDia key={dia} titulo={formatarDataLonga(doDia[0]!.reserva.inicio, fuso)} id={`dia-${dia}`} linhas={doDia} fuso={fuso} />
-            ))
+        <section aria-labelledby="titulo-dia" className="grid gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="titulo-dia" className="font-titulo text-lg font-bold first-letter:uppercase">
+              {ehHoje ? "Hoje" : tituloDoDia}
+            </h2>
+            {!ehHoje && (
+              <Link href="/painel" scroll={false} className="text-sm font-semibold text-marca-forte hover:underline">
+                Voltar para hoje
+              </Link>
+            )}
+          </div>
+          {doDia.length > 0 ? (
+            <ListaDoDia titulo={tituloDoDia} id={`dia-${dia}`} linhas={doDia} fuso={fuso} proximaId={ehHoje ? proxima?.reserva.id : undefined} />
           ) : (
             <div className="rounded-3xl bg-white px-5 py-10 text-center ring-1 ring-linha">
-              <p className="font-titulo font-bold">Nenhuma reserva nos próximos {DIAS} dias</p>
+              <p className="font-titulo font-bold">{ehHoje ? "Nenhum atendimento hoje" : "Dia livre"}</p>
               <p className="mx-auto mt-1 max-w-sm text-sm text-apagado">Divulgue o link da sua página: quem agendar aparece aqui na hora.</p>
             </div>
           )}
