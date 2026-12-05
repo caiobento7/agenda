@@ -1,7 +1,8 @@
-import { eq, gt } from "drizzle-orm";
+import { eq, gt, gte } from "drizzle-orm";
 import { comoNegocio, comoSistema, schema } from "../db/index.ts";
 import { cadastrar } from "./conta.ts";
 import { diasDaJanela, horariosLivres, type Intervalo } from "./agenda/horarios-livres.ts";
+import { instanteLocal, partesLocais } from "./tempo.ts";
 
 const CLIENTES_DE_EXEMPLO = [
   "Rafael Souza",
@@ -15,28 +16,33 @@ const CLIENTES_DE_EXEMPLO = [
   "André Nunes",
   "Felipe Carvalho",
 ];
-/** Quais horários livres do dia viram reserva de exemplo (o 3º, o 11º e o 19º, quando existem). */
-const POSICOES_NO_DIA = [2, 10, 18];
-const DIAS_COM_EXEMPLO = 5;
+/** Quais horários livres do dia viram reserva de exemplo: cinco por dia, espalhados entre manhã e tarde. */
+const POSICOES_NO_DIA = [1, 5, 9, 13, 17];
+/** Hoje e os próximos dias abertos que ganham exemplos. */
+const DIAS_COM_EXEMPLO = 6;
 
 /**
- * Preenche os próximos dias da demonstração com reservas confirmadas, para o painel não abrir vazio.
- * Usa o mesmo cálculo de horários livres da página pública (expediente, folga e antecedência) e grava
- * direto no banco: não gera Pix nem manda e-mail. Só age se não houver nenhuma reserva futura.
+ * Preenche hoje e os próximos dias abertos da demonstração com reservas confirmadas, para o painel abrir cheio.
+ * Hoje conta desde a meia-noite, então entram também os atendimentos que já passaram. Só preenche dia que
+ * ainda não tem nenhuma reserva: pode rodar a cada login sem duplicar nada.
+ * Usa o mesmo cálculo de horários livres da página pública (expediente e folga) e grava direto no banco:
+ * não gera Pix nem manda e-mail.
  * Não usa reservas.ts de propósito: o seed roda no Node puro, que não aceita toda sintaxe de TypeScript.
  */
 export async function garantirReservasDeExemplo(agora = new Date()): Promise<number> {
   const [negocio] = await comoSistema((tx) => tx.select().from(schema.negocios).where(eq(schema.negocios.slug, DEMO.slug)));
   if (!negocio) return 0;
-  const { futuras, servicos, expediente, bloqueios } = await comoNegocio(negocio.id, async (tx) => ({
-    futuras: await tx.select({ id: schema.reservas.id }).from(schema.reservas).where(gt(schema.reservas.inicio, agora)),
+  const inicioDeHoje = instanteLocal(partesLocais(agora, negocio.fuso).data, 0, negocio.fuso) ?? agora;
+  const { existentes, servicos, expediente, bloqueios } = await comoNegocio(negocio.id, async (tx) => ({
+    existentes: await tx.select({ inicio: schema.reservas.inicio }).from(schema.reservas).where(gte(schema.reservas.inicio, inicioDeHoje)),
     servicos: await tx.select().from(schema.servicos).where(eq(schema.servicos.ativo, true)),
     expediente: await tx
       .select({ diaSemana: schema.expedientes.diaSemana, inicioMin: schema.expedientes.inicioMin, fimMin: schema.expedientes.fimMin })
       .from(schema.expedientes),
-    bloqueios: await tx.select({ inicio: schema.bloqueios.inicio, fim: schema.bloqueios.fim }).from(schema.bloqueios).where(gt(schema.bloqueios.fim, agora)),
+    bloqueios: await tx.select({ inicio: schema.bloqueios.inicio, fim: schema.bloqueios.fim }).from(schema.bloqueios).where(gt(schema.bloqueios.fim, inicioDeHoje)),
   }));
-  if (futuras.length > 0 || servicos.length === 0) return 0;
+  if (servicos.length === 0) return 0;
+  const diasComReserva = new Set(existentes.map((r) => partesLocais(r.inicio, negocio.fuso).data));
 
   const regras = {
     fuso: negocio.fuso,
@@ -47,14 +53,15 @@ export async function garantirReservasDeExemplo(agora = new Date()): Promise<num
     janelaDias: negocio.janelaDias,
   };
   const ocupados: Intervalo[] = [...bloqueios];
-  const diasAbertos = diasDaJanela(regras, agora)
+  const diasVazios = diasDaJanela(regras, inicioDeHoje)
     .filter((d) => d.aberto)
-    .slice(0, DIAS_COM_EXEMPLO);
+    .slice(0, DIAS_COM_EXEMPLO)
+    .filter((d) => !diasComReserva.has(d.data));
   let criadas = 0;
-  for (const [i, dia] of diasAbertos.entries()) {
+  for (const [i, dia] of diasVazios.entries()) {
     for (const [j, posicao] of POSICOES_NO_DIA.entries()) {
       const servico = servicos[(i + j) % servicos.length]!;
-      const livres = horariosLivres({ ...regras, data: dia.data, duracaoMin: servico.duracaoMin, ocupados, agora });
+      const livres = horariosLivres({ ...regras, data: dia.data, duracaoMin: servico.duracaoMin, ocupados, agora: inicioDeHoje, antecedenciaMin: 0 });
       const horario = livres[posicao];
       if (!horario) continue;
       ocupados.push({ inicio: horario.inicio, fim: horario.ocupadoAte });

@@ -17,7 +17,7 @@ function BoasVindas() {
     { n: 3, texto: "Divulgue seu link", href: "/painel" },
   ];
   return (
-    <div className="faixa-marca relative overflow-hidden rounded-3xl p-5 text-white sm:p-6">
+    <div className="faixa-marca relative overflow-hidden rounded-3xl p-5 text-sobre-marca sm:p-6">
       <div aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10" />
       <p role="status" className="relative font-titulo text-lg font-bold">
         Agenda criada! Cadastre seus serviços e confira o expediente.
@@ -69,7 +69,7 @@ function CartaoServico({ servico: s, emEdicao }: { servico: Servico; emEdicao: b
       }`}
     >
       <div
-        className={`grid size-14 shrink-0 place-content-center rounded-2xl text-center leading-none ${s.ativo ? "bg-marca-suave text-marca" : "bg-fundo text-apagado"}`}
+        className={`grid size-14 shrink-0 place-content-center rounded-2xl text-center leading-none ${s.ativo ? "bg-marca-suave text-marca-forte" : "bg-fundo text-apagado"}`}
       >
         <span className="font-titulo text-lg font-extrabold tabular-nums">{s.duracaoMin}</span>
         <span className="mt-0.5 text-[10px] font-semibold uppercase">min</span>
@@ -87,7 +87,7 @@ function CartaoServico({ servico: s, emEdicao }: { servico: Servico; emEdicao: b
       <div className="ml-auto flex items-center gap-1">
         <Link
           href={`/painel/servicos?editar=${s.id}`}
-          className="rounded-lg px-3 py-1.5 text-sm font-semibold text-marca transition hover:bg-marca-suave"
+          className="rounded-lg px-3 py-1.5 text-sm font-semibold text-marca-forte transition hover:bg-marca-suave"
         >
           Editar
         </Link>

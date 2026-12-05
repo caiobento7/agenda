@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Aviso } from "@/components/ui";
 import { acaoCadastrar, acaoEntrar, type EstadoFormulario } from "./acoes";
 
@@ -83,6 +84,16 @@ export function FormularioEntrar() {
   );
 }
 
+export function BotaoDemonstracao() {
+  const { pending } = useFormStatus();
+  return (
+    <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-tinta px-4 py-3 text-sm font-bold text-white transition hover:bg-tinta/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-60" disabled={pending}>
+      {pending ? "Abrindo o Studio Exemplo…" : "Entrar na demonstração"}
+      {!pending && <span aria-hidden>→</span>}
+    </button>
+  );
+}
+
 export function FormularioCadastro() {
   const [estado, acao, enviando] = useActionState(acaoCadastrar, inicial);
   const v = estado.valores;
@@ -99,7 +110,7 @@ export function FormularioCadastro() {
         nome="slug"
         rotulo="Endereço da sua página"
         valor={v.slug}
-        prefixo="agenda/"
+        prefixo="marcai.app/"
         placeholder="estudio-da-rita"
         dica="Só letras minúsculas, números e hífen. É o link que você manda para os clientes."
       />
@@ -108,7 +119,7 @@ export function FormularioCadastro() {
       </button>
       <p className="text-center text-sm text-apagado">
         Já tem conta?{" "}
-        <Link href="/entrar" className="font-medium text-marca hover:underline">
+        <Link href="/entrar" className="font-medium text-marca-forte hover:underline">
           Entrar
         </Link>
       </p>

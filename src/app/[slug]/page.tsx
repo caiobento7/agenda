@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CabecalhoNegocio, RodapeAgenda } from "@/components/negocio";
+import { CabecalhoNegocio, SeloMarcai } from "@/components/negocio";
 import { Aviso } from "@/components/ui";
 import { formatarReais } from "@/lib/dinheiro";
 import { agendaPublica, negocioPorSlug, PRAZO_PIX_MIN } from "@/lib/reservas";
@@ -122,7 +122,7 @@ export default async function PaginaPublica({ params, searchParams }: Props) {
         <ResumoLateral {...resumo} />
       </div>
 
-      <RodapeAgenda />
+      <SeloMarcai />
       {comRodape && <ResumoRodape {...resumo} />}
     </div>
   );

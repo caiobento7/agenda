@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const fonte = Inter({ subsets: ["latin"], variable: "--fonte" });
-const fonteTitulo = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--fonte-titulo" });
+const fonte = Manrope({ subsets: ["latin"], variable: "--fonte" });
+const fonteTitulo = Unbounded({ subsets: ["latin"], variable: "--fonte-titulo" });
+
+export const viewport: Viewport = { themeColor: "#ff5b14" };
 
 export const metadata: Metadata = {
-  title: { default: "Agenda | Agendamento online com sinal via Pix", template: "%s | Agenda" },
+  title: { default: "Marcaí | Agendamento online com sinal via Pix", template: "%s | Marcaí" },
   description:
     "Página de agendamento para barbearias, estúdios e personal trainers: o cliente escolhe o horário e garante com um sinal via Pix.",
 };

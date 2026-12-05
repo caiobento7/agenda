@@ -82,10 +82,10 @@ export function Cartao({
 /** Um número do período, com o rótulo e uma explicação curta embaixo. */
 export function Indicador({ rotulo, valor, detalhe, destaque = false }: { rotulo: string; valor: string; detalhe: string; destaque?: boolean }) {
   return (
-    <div className={`rounded-2xl p-4 ring-1 ${destaque ? "faixa-marca text-white ring-transparent" : "bg-white ring-linha"}`}>
-      <p className={`text-xs font-semibold uppercase tracking-wider ${destaque ? "text-white/70" : "text-apagado"}`}>{rotulo}</p>
-      <p className="mt-1 font-titulo text-2xl font-extrabold tabular-nums">{valor}</p>
-      <p className={`mt-0.5 text-xs ${destaque ? "text-white/70" : "text-apagado"}`}>{detalhe}</p>
+    <div className={`rounded-2xl p-4 ring-1 ${destaque ? "faixa-marca text-sobre-marca ring-transparent" : "bg-white ring-linha"}`}>
+      <p className={`text-xs font-semibold uppercase tracking-wider ${destaque ? "text-sobre-marca/70" : "text-apagado"}`}>{rotulo}</p>
+      <p className="mt-1 whitespace-nowrap font-titulo text-xl font-bold tabular-nums">{valor}</p>
+      <p className={`mt-0.5 text-xs ${destaque ? "text-sobre-marca/70" : "text-apagado"}`}>{detalhe}</p>
     </div>
   );
 }
@@ -100,17 +100,17 @@ export function Semana({ dias, fuso, hoje }: { dias: { data: string; total: numb
         const ehHoje = d.data === hoje;
         const conteudo = (
           <>
-            <span className={`text-[10px] font-semibold uppercase tracking-wide ${ehHoje ? "text-white/75" : "text-apagado"}`}>
+            <span className={`text-[10px] font-semibold uppercase tracking-wide ${ehHoje ? "text-sobre-marca/75" : "text-apagado"}`}>
               {ehHoje ? "hoje" : formato({ weekday: "short" }, d.data)}
             </span>
             <span className="font-titulo text-lg font-bold leading-tight tabular-nums">{formato({ day: "2-digit" }, d.data)}</span>
-            <span className={`mt-1 text-[11px] font-semibold ${ehHoje ? "text-white" : d.total > 0 ? "text-marca" : "text-slate-400"}`}>
+            <span className={`mt-1 text-[11px] font-semibold ${ehHoje ? "text-sobre-marca" : d.total > 0 ? "text-marca-forte" : "text-slate-400"}`}>
               {d.total > 0 ? `${d.total} atend.` : "livre"}
             </span>
           </>
         );
         const classe = `flex flex-col items-center rounded-2xl py-2.5 ring-1 transition ${
-          ehHoje ? "faixa-marca text-white ring-transparent" : "bg-white ring-linha hover:ring-marca/40"
+          ehHoje ? "faixa-marca text-sobre-marca ring-transparent" : "bg-white ring-linha hover:ring-marca/40"
         }`;
         return (
           <li key={d.data}>
@@ -137,13 +137,13 @@ export function LinhaReserva({ linha, fuso, proxima = false }: { linha: Linha; f
         <p className="font-titulo font-bold tabular-nums">{formatarHora(reserva.inicio, fuso)}</p>
         <p className="text-xs text-apagado tabular-nums">{formatarHora(reserva.fim, fuso)}</p>
       </div>
-      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-marca-suave text-sm font-bold text-marca">
+      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-marca-suave text-sm font-bold text-marca-forte">
         {iniciais(reserva.clienteNome)}
       </span>
       <div className="min-w-0 flex-1 basis-40">
         <p className="truncate font-semibold">
           {reserva.clienteNome}
-          {proxima && <span className="ml-2 rounded-full bg-marca px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Próximo</span>}
+          {proxima && <span className="ml-2 rounded-full bg-marca px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sobre-marca">Próximo</span>}
         </p>
         <p className="truncate text-sm text-apagado">{servico.nome}</p>
         <span className="block truncate text-xs text-apagado">
@@ -184,7 +184,7 @@ export function SuaPagina({ url, endereco, qrCode }: { url: string; endereco: st
         <img src={qrCode} alt={`QR Code da página ${endereco}`} width={96} height={96} className="size-24 rounded-xl bg-white p-1.5 ring-1 ring-linha" />
         <div className="text-sm">
           <p className="font-semibold">QR Code</p>
-          <a href={qrCode} download="qr-code-agenda.png" className="mt-1 inline-block font-semibold text-marca hover:underline">
+          <a href={qrCode} download="qr-code-agenda.png" className="mt-1 inline-block font-semibold text-marca-forte hover:underline">
             Baixar imagem
           </a>
         </div>

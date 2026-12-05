@@ -68,7 +68,7 @@ export default async function Agenda() {
 
   const url = `${base}/${negocio.slug}`;
   const endereco = url.replace(/^https?:\/\//, "");
-  const qrCode = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#16142b", light: "#ffffff" } });
+  const qrCode = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#1c1210", light: "#ffffff" } });
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">

@@ -1,31 +1,22 @@
 import Link from "next/link";
 import type { StatusReserva } from "@/db/schema";
 
-/** Fundo de grade suave, usado nas faixas coloridas. */
-export function Grade({ className = "" }: { className?: string }) {
+/** Símbolo do Marcaí: o balão do "marca aí pra mim" com o check de horário confirmado. */
+export function SimboloMarcai({ className = "size-8", balao = "var(--color-marca)", check = "#fff" }: { className?: string; balao?: string; check?: string }) {
   return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 opacity-[0.12] ${className}`}
-      style={{
-        backgroundImage: "linear-gradient(rgb(255 255 255) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255) 1px, transparent 1px)",
-        backgroundSize: "32px 32px",
-        maskImage: "radial-gradient(ellipse at top right, black 30%, transparent 75%)",
-      }}
-    />
+    <svg aria-hidden viewBox="0 0 64 64" className={className}>
+      <path fill={balao} d="M16 6h32a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H30L16 60V50A12 12 0 0 1 4 38V18A12 12 0 0 1 16 6z" />
+      <path d="M20 28l8 8 16-16" fill="none" stroke={check} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
+/** Marca da plataforma. `claro` é para usar sobre o laranja: balão carvão com o check laranja. */
 export function Logo({ href = "/", claro = false }: { href?: string; claro?: boolean }) {
   return (
-    <Link href={href} className={`inline-flex items-center gap-2 font-titulo text-lg font-extrabold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>
-      <span className={`grid size-8 place-items-center rounded-xl ${claro ? "bg-white text-marca" : "faixa-marca text-white"}`}>
-        <svg aria-hidden viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-          <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
-          <path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14.5l2.2 2.2 4.8-4.8" />
-        </svg>
-      </span>
-      Agenda
+    <Link href={href} className={`inline-flex items-center gap-2 font-titulo text-xl font-bold tracking-tight ${claro ? "text-sobre-marca" : "text-tinta"}`}>
+      {claro ? <SimboloMarcai balao="var(--color-sobre-marca)" check="var(--color-marca)" /> : <SimboloMarcai />}
+      marcaí
     </Link>
   );
 }

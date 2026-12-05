@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./ui";
+import { SimboloMarcai } from "./ui";
 
 function iniciaisDe(nome: string) {
   return nome
@@ -36,13 +36,15 @@ const SELOS = [
   { texto: "Lembrete por e-mail", icone: "M10 2a5 5 0 0 0-5 5c0 4.5-2 6-2 6h14s-2-1.5-2-6a5 5 0 0 0-5-5Zm-1.7 14a2 2 0 0 0 3.4 0" },
 ];
 
-/** Topo das páginas do cliente: barra da plataforma, capa colorida e o negócio com o monograma. */
+/** Topo das páginas do cliente: quem aparece é o negócio, com capa colorida e monograma. */
 export function CabecalhoNegocio({ nome, subtitulo, slug }: { nome: string; subtitulo: string; slug: string }) {
   return (
     <header>
       <div className="border-b border-linha bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-          <Logo href={`/${slug}`} />
+          <Link href={`/${slug}`} className="truncate font-titulo text-base font-bold tracking-tight text-tinta">
+            {nome}
+          </Link>
           <span className="inline-flex items-center gap-1.5 text-sm text-apagado">
             <IconeCadeado />
             Agendamento seguro
@@ -56,7 +58,7 @@ export function CabecalhoNegocio({ nome, subtitulo, slug }: { nome: string; subt
         </div>
         <div className="relative -mt-10 flex flex-col gap-3 px-1 sm:-mt-12 sm:flex-row sm:items-start sm:gap-5 sm:px-6">
           <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-white p-1.5 shadow-lg shadow-marca/15 sm:size-24">
-            <span className="faixa-marca grid size-full place-items-center rounded-[1.1rem] font-titulo text-2xl font-extrabold text-white sm:text-3xl">
+            <span className="faixa-marca grid size-full place-items-center rounded-[1.1rem] font-titulo text-2xl font-extrabold text-sobre-marca sm:text-3xl">
               {iniciaisDe(nome)}
             </span>
           </span>
@@ -71,7 +73,7 @@ export function CabecalhoNegocio({ nome, subtitulo, slug }: { nome: string; subt
           </li>
           {SELOS.map((s) => (
             <li key={s.texto} className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-tinta ring-1 ring-linha">
-              <svg aria-hidden viewBox="0 0 20 20" className="size-3.5 text-marca" fill="currentColor">
+              <svg aria-hidden viewBox="0 0 20 20" className="size-3.5 text-marca-forte" fill="currentColor">
                 <path d={s.icone} />
               </svg>
               {s.texto}
@@ -83,13 +85,17 @@ export function CabecalhoNegocio({ nome, subtitulo, slug }: { nome: string; subt
   );
 }
 
-/** Assinatura discreta da plataforma: quem aparece é o negócio. */
-export function RodapeAgenda() {
+/** Selo da plataforma no rodapé: discreto, e leva quem agendou a conhecer o Marcaí. */
+export function SeloMarcai() {
   return (
-    <footer className="pb-10 text-center text-xs text-apagado">
-      Agendamento online por{" "}
-      <Link href="/" className="font-semibold text-tinta transition hover:text-marca">
-        Agenda
+    <footer className="flex justify-center pb-10">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs text-apagado ring-1 ring-linha transition hover:text-tinta hover:ring-marca"
+      >
+        Agendado com
+        <SimboloMarcai className="size-4" />
+        <span className="font-titulo text-[13px] font-bold tracking-tight text-tinta">marcaí</span>
       </Link>
     </footer>
   );
