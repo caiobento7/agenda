@@ -18,8 +18,8 @@ export function Grade({ className = "" }: { className?: string }) {
 
 export function Logo({ href = "/", claro = false }: { href?: string; claro?: boolean }) {
   return (
-    <Link href={href} className={`inline-flex items-center gap-2 text-lg font-bold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>
-      <span className={`grid size-8 place-items-center rounded-lg ${claro ? "bg-white text-marca" : "bg-marca text-white"}`}>
+    <Link href={href} className={`inline-flex items-center gap-2 font-titulo text-lg font-extrabold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>
+      <span className={`grid size-8 place-items-center rounded-xl ${claro ? "bg-white text-marca" : "faixa-marca text-white"}`}>
         <svg aria-hidden viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
           <path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14.5l2.2 2.2 4.8-4.8" />
