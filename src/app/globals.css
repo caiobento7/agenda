@@ -24,25 +24,40 @@ body {
   color: var(--color-tinta);
 }
 
-/* Faixa de destaque da marca: cabeçalhos, capas e chamadas. */
-.faixa-marca {
-  background:
-    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.22), transparent 40%),
-    linear-gradient(135deg, var(--color-marca), var(--color-marca) 50%, var(--color-marca-viva));
-}
+/* Classes de componente na camada "components": assim os utilitários do Tailwind (pl-10, pr-12...)
+   ainda conseguem ajustar um campo ou botão. Fora de camada, elas ganhariam de qualquer utilitário. */
+@layer components {
+  /* Faixa de destaque da marca: cabeçalhos, capas e chamadas. */
+  .faixa-marca {
+    background:
+      radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.22), transparent 40%),
+      linear-gradient(135deg, var(--color-marca), var(--color-marca) 50%, var(--color-marca-viva));
+  }
 
-.botao {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 text-sm font-bold text-sobre-marca shadow-sm shadow-marca/25 transition hover:bg-marca-viva focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-50;
-}
-.botao-secundario {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca-forte;
-}
-.campo {
-  @apply w-full rounded-xl border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-4 focus:ring-marca/15;
-}
-.rotulo {
-  @apply mb-1 block text-sm font-medium text-tinta;
-}
-.cartao {
-  @apply rounded-2xl border border-linha bg-white p-5 shadow-sm sm:p-6;
+  .botao {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 text-sm font-bold text-sobre-marca shadow-sm shadow-marca/25 transition hover:bg-marca-viva focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-50;
+  }
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-linha bg-white px-4 py-2.5 text-sm font-semibold text-tinta transition hover:border-marca hover:text-marca-forte;
+  }
+  .campo {
+    @apply w-full rounded-xl border border-linha bg-white px-3 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-4 focus:ring-marca/15;
+  }
+  .rotulo {
+    @apply mb-1 block text-sm font-medium text-tinta;
+  }
+  .cartao {
+    @apply rounded-2xl border border-linha bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  /* Campo numérico sem as setinhas do navegador: elas ficavam por cima da unidade ("min", "h"). */
+  .campo[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .campo[type="number"]::-webkit-inner-spin-button,
+  .campo[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }

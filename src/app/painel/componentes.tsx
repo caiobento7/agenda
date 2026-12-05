@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Aviso, SeloStatus } from "@/components/ui";
 import type { reservasDoPeriodo } from "@/lib/reservas";
 import { formatarHora, instanteLocal } from "@/lib/tempo";
@@ -90,37 +91,29 @@ export function Indicador({ rotulo, valor, detalhe, destaque = false }: { rotulo
   );
 }
 
-/** Os próximos sete dias lado a lado, com quantos atendimentos tem em cada um. */
-export function Semana({ dias, fuso, hoje }: { dias: { data: string; total: number }[]; fuso: string; hoje: string }) {
+/** Os próximos dias lado a lado, com quantos atendimentos tem em cada um. Clicar num dia mostra só ele. */
+export function Semana({ dias, fuso, hoje, selecionado }: { dias: { data: string; total: number }[]; fuso: string; hoje: string; selecionado: string }) {
   const formato = (opcoes: Intl.DateTimeFormatOptions, data: string) =>
     new Intl.DateTimeFormat("pt-BR", { timeZone: fuso, ...opcoes }).format(instanteLocal(data, 12 * 60, fuso)!).replace(".", "");
   return (
-    <ol aria-label="Próximos sete dias" className="grid grid-cols-7 gap-1.5 sm:gap-2">
+    <ol aria-label="Escolha o dia" className="grid grid-cols-7 gap-1.5 sm:gap-2">
       {dias.map((d) => {
+        const ativo = d.data === selecionado;
         const ehHoje = d.data === hoje;
-        const conteudo = (
-          <>
-            <span className={`text-[10px] font-semibold uppercase tracking-wide ${ehHoje ? "text-sobre-marca/75" : "text-apagado"}`}>
-              {ehHoje ? "hoje" : formato({ weekday: "short" }, d.data)}
-            </span>
-            <span className="font-titulo text-lg font-bold leading-tight tabular-nums">{formato({ day: "2-digit" }, d.data)}</span>
-            <span className={`mt-1 text-[11px] font-semibold ${ehHoje ? "text-sobre-marca" : d.total > 0 ? "text-marca-forte" : "text-slate-400"}`}>
-              {d.total > 0 ? `${d.total} atend.` : "livre"}
-            </span>
-          </>
-        );
-        const classe = `flex flex-col items-center rounded-2xl py-2.5 ring-1 transition ${
-          ehHoje ? "faixa-marca text-sobre-marca ring-transparent" : "bg-white ring-linha hover:ring-marca/40"
+        const classe = `flex flex-col items-center rounded-2xl py-2.5 ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte ${
+          ativo ? "faixa-marca text-sobre-marca ring-transparent shadow-md shadow-marca/25" : `bg-white hover:ring-marca ${ehHoje ? "ring-2 ring-marca/60" : "ring-linha"}`
         }`;
         return (
           <li key={d.data}>
-            {d.total > 0 ? (
-              <a href={`#dia-${d.data}`} className={classe}>
-                {conteudo}
-              </a>
-            ) : (
-              <span className={classe}>{conteudo}</span>
-            )}
+            <Link href={d.data === hoje ? "/painel" : `/painel?dia=${d.data}`} scroll={false} aria-current={ativo ? "date" : undefined} className={classe}>
+              <span className={`text-[10px] font-semibold uppercase tracking-wide ${ativo ? "text-sobre-marca/75" : "text-apagado"}`}>
+                {ehHoje ? "hoje" : formato({ weekday: "short" }, d.data)}
+              </span>
+              <span className="font-titulo text-lg font-bold leading-tight tabular-nums">{formato({ day: "2-digit" }, d.data)}</span>
+              <span className={`mt-1 text-[11px] font-semibold ${ativo ? "text-sobre-marca" : d.total > 0 ? "text-marca-forte" : "text-slate-400"}`}>
+                {d.total > 0 ? `${d.total} atend.` : "livre"}
+              </span>
+            </Link>
           </li>
         );
       })}

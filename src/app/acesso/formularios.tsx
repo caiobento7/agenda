@@ -88,7 +88,7 @@ export function BotaoDemonstracao() {
   const { pending } = useFormStatus();
   return (
     <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-tinta px-4 py-3 text-sm font-bold text-white transition hover:bg-tinta/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-60" disabled={pending}>
-      {pending ? "Abrindo o Studio Exemplo…" : "Entrar na demonstração"}
+      {pending ? "Abrindo o Studio Exemplo…" : "Abrir a demonstração"}
       {!pending && <span aria-hidden>→</span>}
     </button>
   );
