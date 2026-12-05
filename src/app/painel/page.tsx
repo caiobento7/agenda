@@ -5,7 +5,7 @@ import { servicosDoNegocio } from "@/lib/painel";
 import { reservasDoPeriodo } from "@/lib/reservas";
 import { exigirConta } from "@/lib/sessao";
 import { formatarDataLonga, instanteLocal, partesLocais, somarDias } from "@/lib/tempo";
-import { Indicador, type Linha, LinhaReserva, Semana, SuaPagina } from "./componentes";
+import { CabecalhoPagina, Indicador, type Linha, LinhaReserva, Semana, SuaPagina } from "./componentes";
 
 const DIAS = 14;
 const DIAS_DA_SEMANA = 7;
@@ -71,12 +71,9 @@ export default async function Agenda() {
   const qrCode = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#16142b", light: "#ffffff" } });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
       <div className="grid min-w-0 gap-6">
-        <div>
-          <h1 className="font-titulo text-2xl font-extrabold tracking-tight">Agenda</h1>
-          <p className="text-sm text-apagado first-letter:uppercase">{formatarDataLonga(instanteLocal(hoje, 12 * 60, fuso)!, fuso)}</p>
-        </div>
+        <CabecalhoPagina titulo="Agenda" descricao={formatarDataLonga(instanteLocal(hoje, 12 * 60, fuso)!, fuso)} />
 
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <Indicador destaque rotulo="Hoje" valor={String(deHoje.length)} detalhe={deHoje.length === 1 ? "atendimento" : "atendimentos"} />

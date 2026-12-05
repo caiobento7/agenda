@@ -1,4 +1,4 @@
-import { SeloStatus } from "@/components/ui";
+import { Aviso, SeloStatus } from "@/components/ui";
 import type { reservasDoPeriodo } from "@/lib/reservas";
 import { formatarHora, instanteLocal } from "@/lib/tempo";
 import { acaoCancelarReserva } from "./acoes";
@@ -13,6 +13,70 @@ function iniciais(nome: string) {
     .slice(0, 2)
     .map((p) => p[0]!.toUpperCase())
     .join("");
+}
+
+/** Título da seção do painel com uma linha de explicação e, opcionalmente, algo à direita. */
+export function CabecalhoPagina({ titulo, descricao, children }: { titulo: string; descricao: string; children?: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="font-titulo text-2xl font-extrabold tracking-tight sm:text-3xl">{titulo}</h1>
+        <p className="mt-1 text-sm text-apagado first-letter:uppercase">{descricao}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Mensagens de retorno das ações (?ok= e ?erro= na URL). */
+export function Avisos({ ok, erro }: { ok?: string; erro?: string }) {
+  if (!ok && !erro) return null;
+  return (
+    <div className="grid gap-2">
+      {ok && <Aviso tipo="ok">{ok}</Aviso>}
+      {erro && <Aviso>{erro}</Aviso>}
+    </div>
+  );
+}
+
+/** Campo com a unidade escrita dentro, à esquerda (R$) ou à direita (min). */
+export function CampoComUnidade({ unidade, lado = "fim", children }: { unidade: string; lado?: "inicio" | "fim"; children: React.ReactNode }) {
+  return (
+    <div className={`relative [&_.campo]:tabular-nums ${lado === "inicio" ? "[&_.campo]:pl-10" : "[&_.campo]:pr-12"}`}>
+      {children}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-y-0 flex items-center text-sm font-medium text-apagado ${lado === "inicio" ? "left-3" : "right-3"}`}
+      >
+        {unidade}
+      </span>
+    </div>
+  );
+}
+
+/** Um cartão branco de seção do painel, com título e uma linha de apoio. */
+export function Cartao({
+  id,
+  titulo,
+  descricao,
+  className = "",
+  children,
+}: {
+  id: string;
+  titulo: string;
+  descricao?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className={`rounded-3xl bg-white p-5 ring-1 ring-linha sm:p-6 ${className}`}>
+      <h2 id={id} className="font-titulo text-lg font-bold">
+        {titulo}
+      </h2>
+      {descricao && <p className="mt-1 text-sm text-apagado">{descricao}</p>}
+      <div className="mt-5">{children}</div>
+    </section>
+  );
 }
 
 /** Um número do período, com o rótulo e uma explicação curta embaixo. */
