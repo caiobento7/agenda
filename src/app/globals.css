@@ -17,6 +17,17 @@
   --color-apagado: #6b5a53;
   --color-linha: #f0e2d9;
   --color-fundo: #fff7f2;
+
+  /* Barra que se enche enquanto um slide do carrossel da página inicial fica na tela. */
+  --animate-progresso: progresso 7s linear forwards;
+  @keyframes progresso {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 }
 
 body {
