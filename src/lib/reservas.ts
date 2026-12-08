@@ -85,7 +85,7 @@ export async function agendaPublica(slug: string, escolha: { servicoId?: string;
       servico && data
         ? horariosLivres({ ...regras, data, duracaoMin: servico.duracaoMin, ocupados: await ocupadosNoDia(tx, negocio, data, agora), agora })
         : [];
-    return { negocio, servicos, dias, servico, data, horarios };
+    return { negocio, servicos, dias, servico, data, horarios, expediente: regras.expediente };
   });
 }
 
