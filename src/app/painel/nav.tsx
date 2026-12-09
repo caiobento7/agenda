@@ -12,14 +12,23 @@ const icones: Record<string, string> = {
 
 const itens = [
   { href: "/painel", rotulo: "Agenda", icone: icones.agenda },
-  { href: "/painel/servicos", rotulo: "Serviços", icone: icones.servicos },
+  { href: "/painel/servicos", rotulo: "Consultas", icone: icones.servicos },
   { href: "/painel/expediente", rotulo: "Expediente", icone: icones.expediente },
   { href: "/painel/bloqueios", rotulo: "Bloqueios", icone: icones.bloqueios },
 ];
 
 function Icone({ d, className }: { d: string; className: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d={d} />
     </svg>
   );
@@ -38,12 +47,13 @@ export function NavLateral() {
               <Link
                 href={i.href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                  ativo ? "bg-marca-suave text-marca-forte" : "text-apagado hover:bg-fundo hover:text-tinta"
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  ativo ? "bg-surface-muted font-semibold text-ink" : "text-muted hover:bg-surface-subtle hover:text-ink"
                 }`}
               >
                 <Icone d={i.icone} className="size-[18px]" />
-                {i.rotulo}
+                <span className="flex-1">{i.rotulo}</span>
+                {ativo && <span aria-hidden className="size-1.5 rounded-full bg-accent" />}
               </Link>
             </li>
           );
@@ -59,7 +69,7 @@ export function NavInferior() {
   return (
     <nav
       aria-label="Seções do painel"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-linha bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-4">
         {itens.map((i) => {
@@ -69,9 +79,9 @@ export function NavInferior() {
               <Link
                 href={i.href}
                 aria-current={ativo ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2 text-[11px] font-semibold transition ${ativo ? "text-marca-forte" : "text-apagado"}`}
+                className={`flex min-h-14 flex-col items-center gap-1 py-2 text-[11px] transition ${ativo ? "font-semibold text-ink" : "text-subtle"}`}
               >
-                <span className={`grid h-7 w-12 place-items-center rounded-full transition ${ativo ? "bg-marca-suave" : ""}`}>
+                <span className={`grid h-7 w-12 place-items-center rounded-full transition ${ativo ? "bg-surface-muted" : ""}`}>
                   <Icone d={i.icone} className="size-5" />
                 </span>
                 {i.rotulo}

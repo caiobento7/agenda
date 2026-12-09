@@ -45,7 +45,7 @@ Barbearias, salões, estúdios e personal trainers perdem dinheiro com cliente q
 - Link da página e QR Code para imprimir e deixar no balcão.
 
 **Demonstração pronta**
-- O botão "Abrir a demonstração", na tela de entrar, abre o **Studio Exemplo** com a agenda de hoje e da semana já preenchida.
+- O botão "Abrir a demonstração", na tela de entrar, abre o **Consultório Exemplo** com a agenda de hoje e da semana já preenchida.
 - A conta também pode ser usada digitando `demo@agenda.dev` / `demonstracao`. Ela é pública de propósito.
 
 ## Destaques técnicos
@@ -113,14 +113,14 @@ Um cron diário ([`vercel.json`](vercel.json)) chama `/api/cron/lembretes`. Ante
 ```bash
 npm install
 cp .env.example .env
-npm run seed      # cria o Studio Exemplo com serviços e reservas de exemplo
+npm run seed      # cria o Consultório Exemplo com consultas e reservas de exemplo
 npm run dev
 ```
 
 | O quê | Endereço |
 | --- | --- |
 | Página inicial | http://localhost:3000 |
-| Página de agendar | http://localhost:3000/studio-exemplo |
+| Página de agendar | http://localhost:3000/consultorio-exemplo |
 | Painel | http://localhost:3000/entrar, botão **Abrir a demonstração** |
 
 O Pix começa no **modo simulado**: a página do pagamento mostra o botão "Simular pagamento do Pix", que segue o mesmo caminho do webhook real.
@@ -178,7 +178,7 @@ src/db/                            Schema do Drizzle e conexão (PostgreSQL ou P
 src/lib/agenda/horarios-livres.ts  Cálculo dos horários livres (função pura)
 src/lib/reservas.ts                Criar reserva, confirmar pagamento e lembretes
 src/lib/pagamentos/                Mercado Pago, provedor simulado e a interface comum
-src/lib/demonstracao.ts            Studio Exemplo e reservas de exemplo
+src/lib/demonstracao.ts            Consultório Exemplo e reservas de exemplo
 src/lib/tempo.ts                   Datas no fuso do negócio, só com Intl
 src/app/[slug]/                    Página pública de agendamento e página do Pix
 src/app/painel/                    Painel: agenda, serviços, expediente e bloqueios

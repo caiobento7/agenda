@@ -75,9 +75,16 @@ export default async function Expediente({ searchParams }: Props) {
 
       <Avisos ok={q.ok} erro={q.erro} />
 
-      <Cartao id="titulo-semana" titulo="Horário de atendimento" descricao="Deixe em branco os dias fechados. O segundo turno é opcional (ex.: depois do almoço).">
+      <Cartao
+        id="titulo-semana"
+        titulo="Horário de atendimento"
+        descricao="Deixe em branco os dias fechados. O segundo turno é opcional (ex.: depois do almoço)."
+      >
         <form action={acaoSalvarExpediente} className="grid gap-2">
-          <div aria-hidden className="hidden grid-cols-[8.5rem_1fr_1fr] gap-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-apagado sm:grid">
+          <div
+            aria-hidden
+            className="hidden grid-cols-[8.5rem_1fr_1fr] gap-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-apagado sm:grid"
+          >
             <span>Dia</span>
             <span>1º turno</span>
             <span>2º turno (opcional)</span>
@@ -89,16 +96,16 @@ export default async function Expediente({ searchParams }: Props) {
             return (
               <div
                 key={dia}
-                className={`grid gap-3 rounded-2xl p-3 sm:grid-cols-[8.5rem_1fr_1fr] sm:items-center sm:gap-4 ${aberto ? "bg-white ring-1 ring-linha" : "bg-fundo"}`}
+                className={`grid gap-3 rounded-2xl p-3 sm:grid-cols-[8.5rem_1fr_1fr] sm:items-center sm:gap-4 ${aberto ? "border border-line bg-white" : "border border-line-soft bg-surface-subtle"}`}
               >
                 <div className="flex items-center justify-between gap-2 sm:flex-col sm:items-start sm:gap-1">
                   <span className="font-semibold">{nome}</span>
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                      aberto ? "bg-pix-suave text-pix-forte" : "bg-white text-apagado ring-1 ring-linha"
+                      aberto ? "bg-accent-soft text-accent" : "border border-line-input bg-white text-subtle"
                     }`}
                   >
-                    <span aria-hidden className={`size-1.5 rounded-full ${aberto ? "bg-pix" : "bg-slate-300"}`} />
+                    <span aria-hidden className={`size-1.5 rounded-full ${aberto ? "bg-accent" : "bg-disabled"}`} />
                     {aberto ? "Aberto" : "Fechado"}
                   </span>
                 </div>
@@ -114,7 +121,7 @@ export default async function Expediente({ searchParams }: Props) {
         </form>
       </Cartao>
 
-      <Cartao id="titulo-regras" titulo="Regras da agenda" descricao="Como os horários aparecem para o cliente.">
+      <Cartao id="titulo-regras" titulo="Regras da agenda" descricao="Como os horários aparecem para o paciente.">
         <form action={acaoSalvarRegras} className="grid gap-5 sm:grid-cols-2">
           <CampoRegra
             id="intervaloMin"
@@ -128,9 +135,9 @@ export default async function Expediente({ searchParams }: Props) {
           />
           <CampoRegra
             id="folgaMin"
-            rotulo="Folga entre atendimentos (min)"
+            rotulo="Folga entre consultas (min)"
             unidade="min"
-            ajuda="Tempo livre depois de cada atendimento."
+            ajuda="Tempo livre depois de cada consulta."
             min={0}
             max={120}
             step={5}

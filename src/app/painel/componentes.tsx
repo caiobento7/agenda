@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Aviso, SeloStatus } from "@/components/ui";
+import { Aviso, Iniciais, SeloStatus } from "@/components/ui";
 import type { reservasDoPeriodo } from "@/lib/reservas";
 import { formatarHora, instanteLocal } from "@/lib/tempo";
 import { acaoCancelarReserva } from "./acoes";
@@ -7,22 +7,13 @@ import { CopiarLink } from "./copiar-link";
 
 export type Linha = Awaited<ReturnType<typeof reservasDoPeriodo>>[number];
 
-function iniciais(nome: string) {
-  return nome
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]!.toUpperCase())
-    .join("");
-}
-
 /** Título da seção do painel com uma linha de explicação e, opcionalmente, algo à direita. */
 export function CabecalhoPagina({ titulo, descricao, children }: { titulo: string; descricao: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="font-titulo text-2xl font-extrabold tracking-tight sm:text-3xl">{titulo}</h1>
-        <p className="mt-1 text-sm text-apagado first-letter:uppercase">{descricao}</p>
+        <h1 className="font-titulo text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-[30px]">{titulo}</h1>
+        <p className="mt-1 text-sm text-subtle first-letter:uppercase">{descricao}</p>
       </div>
       {children}
     </div>
@@ -70,8 +61,8 @@ export function Cartao({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className={`rounded-3xl bg-white p-5 ring-1 ring-linha sm:p-6 ${className}`}>
-      <h2 id={id} className="font-titulo text-lg font-bold">
+    <section aria-labelledby={id} className={`rounded-2xl border border-line bg-white p-5 sm:p-6 ${className}`}>
+      <h2 id={id} className="text-lg font-semibold">
         {titulo}
       </h2>
       {descricao && <p className="mt-1 text-sm text-apagado">{descricao}</p>}
@@ -81,18 +72,28 @@ export function Cartao({
 }
 
 /** Um número do período, com o rótulo e uma explicação curta embaixo. */
-export function Indicador({ rotulo, valor, detalhe, destaque = false }: { rotulo: string; valor: string; detalhe: string; destaque?: boolean }) {
+export function Indicador({ rotulo, valor, detalhe }: { rotulo: string; valor: string; detalhe: string }) {
   return (
-    <div className={`rounded-2xl p-4 ring-1 ${destaque ? "faixa-marca text-sobre-marca ring-transparent" : "bg-white ring-linha"}`}>
-      <p className={`text-xs font-semibold uppercase tracking-wider ${destaque ? "text-sobre-marca/70" : "text-apagado"}`}>{rotulo}</p>
-      <p className="mt-1 whitespace-nowrap font-titulo text-xl font-bold tabular-nums">{valor}</p>
-      <p className={`mt-0.5 text-xs ${destaque ? "text-sobre-marca/70" : "text-apagado"}`}>{detalhe}</p>
+    <div className="rounded-2xl border border-line bg-white p-4">
+      <p className="text-[13px] text-subtle">{rotulo}</p>
+      <p className="mt-1 whitespace-nowrap font-titulo text-2xl font-semibold tracking-[-0.02em] tabular-nums">{valor}</p>
+      <p className="mt-0.5 text-xs text-subtle">{detalhe}</p>
     </div>
   );
 }
 
 /** Os próximos dias lado a lado, com quantos atendimentos tem em cada um. Clicar num dia mostra só ele. */
-export function Semana({ dias, fuso, hoje, selecionado }: { dias: { data: string; total: number }[]; fuso: string; hoje: string; selecionado: string }) {
+export function Semana({
+  dias,
+  fuso,
+  hoje,
+  selecionado,
+}: {
+  dias: { data: string; total: number }[];
+  fuso: string;
+  hoje: string;
+  selecionado: string;
+}) {
   const formato = (opcoes: Intl.DateTimeFormatOptions, data: string) =>
     new Intl.DateTimeFormat("pt-BR", { timeZone: fuso, ...opcoes }).format(instanteLocal(data, 12 * 60, fuso)!).replace(".", "");
   return (
@@ -100,18 +101,28 @@ export function Semana({ dias, fuso, hoje, selecionado }: { dias: { data: string
       {dias.map((d) => {
         const ativo = d.data === selecionado;
         const ehHoje = d.data === hoje;
-        const classe = `flex flex-col items-center rounded-2xl py-2.5 ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte ${
-          ativo ? "faixa-marca text-sobre-marca ring-transparent shadow-md shadow-marca/25" : `bg-white hover:ring-marca ${ehHoje ? "ring-2 ring-marca/60" : "ring-linha"}`
-        }`;
+        const classe = `opcao flex flex-col items-center rounded-xl py-2.5 ${ativo ? "dia-ativo" : ehHoje ? "border-ink" : ""}`;
         return (
           <li key={d.data}>
-            <Link href={d.data === hoje ? "/painel" : `/painel?dia=${d.data}`} scroll={false} aria-current={ativo ? "date" : undefined} className={classe}>
-              <span className={`text-[10px] font-semibold uppercase tracking-wide ${ativo ? "text-sobre-marca/75" : "text-apagado"}`}>
+            <Link
+              href={d.data === hoje ? "/painel" : `/painel?dia=${d.data}`}
+              scroll={false}
+              aria-current={ativo ? "date" : undefined}
+              className={classe}
+            >
+              <span className={`text-[11px] ${ativo ? "text-white/75" : "text-subtle"}`}>
                 {ehHoje ? "hoje" : formato({ weekday: "short" }, d.data)}
               </span>
-              <span className="font-titulo text-lg font-bold leading-tight tabular-nums">{formato({ day: "2-digit" }, d.data)}</span>
-              <span className={`mt-1 text-[11px] font-semibold ${ativo ? "text-sobre-marca" : d.total > 0 ? "text-marca-forte" : "text-slate-400"}`}>
-                {d.total > 0 ? `${d.total} atend.` : "livre"}
+              <span className="text-lg font-semibold leading-tight tabular-nums">{formato({ day: "2-digit" }, d.data)}</span>
+              <span className={`mt-1 text-[11px] font-medium ${ativo ? "text-white" : d.total > 0 ? "text-accent" : "text-subtle"}`}>
+                {d.total > 0 ? (
+                  <>
+                    {d.total}
+                    <span className="hidden sm:inline">{d.total === 1 ? " consulta" : " consultas"}</span>
+                  </>
+                ) : (
+                  "livre"
+                )}
               </span>
             </Link>
           </li>
@@ -125,21 +136,19 @@ export function Semana({ dias, fuso, hoje, selecionado }: { dias: { data: string
 export function LinhaReserva({ linha, fuso, proxima = false }: { linha: Linha; fuso: string; proxima?: boolean }) {
   const { reserva, servico } = linha;
   return (
-    <li className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5 sm:px-5 ${proxima ? "bg-marca-suave/60" : ""}`}>
+    <li className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-4 sm:px-5 ${proxima ? "bg-accent-soft/60" : ""}`}>
       <div className="w-14 shrink-0">
-        <p className="font-titulo font-bold tabular-nums">{formatarHora(reserva.inicio, fuso)}</p>
-        <p className="text-xs text-apagado tabular-nums">{formatarHora(reserva.fim, fuso)}</p>
+        <p className="font-semibold tabular-nums">{formatarHora(reserva.inicio, fuso)}</p>
+        <p className="text-xs text-subtle tabular-nums">{formatarHora(reserva.fim, fuso)}</p>
       </div>
-      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-marca-suave text-sm font-bold text-marca-forte">
-        {iniciais(reserva.clienteNome)}
-      </span>
+      <Iniciais nome={reserva.clienteNome} />
       <div className="min-w-0 flex-1 basis-40">
         <p className="truncate font-semibold">
           {reserva.clienteNome}
-          {proxima && <span className="ml-2 rounded-full bg-marca px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sobre-marca">Próximo</span>}
+          {proxima && <span className="pilula ml-2 bg-accent-soft text-accent">Próximo</span>}
         </p>
-        <p className="truncate text-sm text-apagado">{servico.nome}</p>
-        <span className="block truncate text-xs text-apagado">
+        <p className="truncate text-sm text-muted">{servico.nome}</p>
+        <span className="block truncate text-xs text-subtle">
           {reserva.clienteEmail}
           {reserva.clienteTelefone ? ` · ${reserva.clienteTelefone}` : ""}
         </span>
@@ -149,7 +158,7 @@ export function LinhaReserva({ linha, fuso, proxima = false }: { linha: Linha; f
         {reserva.status === "confirmada" && (
           <form action={acaoCancelarReserva}>
             <input type="hidden" name="id" value={reserva.id} />
-            <button className="text-xs font-medium text-apagado underline-offset-2 hover:text-rose-700 hover:underline">Cancelar</button>
+            <button className="botao-pequeno hover:text-danger-fg">Cancelar</button>
           </form>
         )}
       </div>
@@ -160,11 +169,11 @@ export function LinhaReserva({ linha, fuso, proxima = false }: { linha: Linha; f
 /** Link da página pública com botão de copiar e o QR Code para imprimir ou postar. */
 export function SuaPagina({ url, endereco, qrCode }: { url: string; endereco: string; qrCode: string }) {
   return (
-    <section aria-labelledby="titulo-sua-pagina" className="rounded-3xl bg-white p-5 ring-1 ring-linha">
+    <section aria-labelledby="titulo-sua-pagina" className="rounded-2xl border border-line bg-white p-5">
       <h2 id="titulo-sua-pagina" className="font-titulo text-lg font-bold">
         Sua página
       </h2>
-      <p className="mt-1 text-sm text-apagado">Coloque na bio do Instagram, no WhatsApp ou imprima o QR Code no balcão.</p>
+      <p className="mt-1 text-sm text-apagado">Coloque na bio do Instagram, no WhatsApp ou imprima o QR Code para a recepção.</p>
       <p className="mt-4 truncate rounded-xl bg-fundo px-3 py-2.5 font-mono text-sm text-tinta">{endereco}</p>
       <div className="mt-3 grid gap-2">
         <CopiarLink url={url} />
@@ -174,7 +183,13 @@ export function SuaPagina({ url, endereco, qrCode }: { url: string; endereco: st
       </div>
       <div className="mt-5 flex items-center gap-4 rounded-2xl bg-fundo p-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- QR Code gerado no servidor como data URL */}
-        <img src={qrCode} alt={`QR Code da página ${endereco}`} width={96} height={96} className="size-24 rounded-xl bg-white p-1.5 ring-1 ring-linha" />
+        <img
+          src={qrCode}
+          alt={`QR Code da página ${endereco}`}
+          width={96}
+          height={96}
+          className="size-24 rounded-xl bg-white p-1.5 ring-1 ring-linha"
+        />
         <div className="text-sm">
           <p className="font-semibold">QR Code</p>
           <a href={qrCode} download="qr-code-agenda.png" className="mt-1 inline-block font-semibold text-marca-forte hover:underline">

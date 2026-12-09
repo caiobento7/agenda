@@ -2,16 +2,18 @@ import Link from "next/link";
 import { IconePix } from "@/components/icones";
 import { Logo } from "@/components/ui";
 import { DEMO } from "@/lib/demonstracao";
-import { BENEFICIOS, ICONES, NUMEROS, PASSOS, SEGMENTOS } from "./conteudo";
+import { BENEFICIOS, ESPECIALIDADES, ICONES, NUMEROS, PASSOS } from "./conteudo";
 import { ConversaIA, Icone, LinhaPreco, PreviaPainel } from "./ilustracoes";
+
+const TITULO_SECAO = "font-titulo text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[40px]";
 
 function Titulo({ id, children, texto, centro = false }: { id: string; children: React.ReactNode; texto?: string; centro?: boolean }) {
   return (
     <div className={centro ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <h2 id={id} className="font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h2 id={id} className={TITULO_SECAO}>
         {children}
       </h2>
-      {texto && <p className="mt-4 text-lg leading-relaxed text-apagado">{texto}</p>}
+      {texto && <p className="mt-4 text-lg leading-relaxed text-muted">{texto}</p>}
     </div>
   );
 }
@@ -19,78 +21,77 @@ function Titulo({ id, children, texto, centro = false }: { id: string; children:
 function ItemVisto({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-2.5">
-      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-marca-suave text-marca-forte">
-        <Icone d={ICONES.visto} className="size-3" />
+      <span className="mt-0.5 shrink-0 text-accent">
+        <Icone d={ICONES.visto} className="size-[18px]" />
       </span>
       {children}
     </li>
   );
 }
 
-export function Segmentos() {
+export function Especialidades() {
   return (
-    <section id="segmentos" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24" aria-labelledby="titulo-segmentos">
-      <Titulo
-        id="titulo-segmentos"
-        texto="Cada negócio tem a sua tabela de preços, a duração de cada serviço e o sinal que faz sentido. O Marcaí segue o jeito que você já trabalha."
-      >
-        Para quem atende com hora marcada
-      </Titulo>
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {SEGMENTOS.map((s) => (
-          <article key={s.nome} className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-linha">
-            <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-marca text-tinta">
-                <Icone d={ICONES[s.icone]} />
-              </span>
-              <h3 className="font-titulo text-lg font-bold">{s.nome}</h3>
-            </div>
-            <p className="mt-4 leading-relaxed text-apagado">{s.texto}</p>
-            <div className="mt-5 rounded-2xl bg-fundo p-1.5 ring-1 ring-linha" aria-label={`Exemplo de tabela de preços: ${s.nome}`} role="group">
-              {s.servicos.map(([nome, duracao, preco]) => (
-                <LinhaPreco key={nome} nome={nome} duracao={duracao} preco={preco} />
-              ))}
-            </div>
-            <ul className="mt-5 grid gap-2 text-sm">
-              {s.itens.map((item) => (
-                <ItemVisto key={item}>{item}</ItemVisto>
-              ))}
-            </ul>
-          </article>
-        ))}
+    <section id="segmentos" className="scroll-mt-20 border-b border-line bg-white" aria-labelledby="titulo-segmentos">
+      <div className="mx-auto max-w-7xl px-5 py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="titulo-segmentos" className={`max-w-lg ${TITULO_SECAO}`}>
+            Para quem atende com hora marcada
+          </h2>
+          <p className="max-w-md leading-relaxed text-muted">
+            Cada consultório tem a sua tabela, a duração de cada consulta e o sinal que faz sentido. O Marcaí segue o jeito que você já trabalha.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {ESPECIALIDADES.map((e) => (
+            <article key={e.nome} className="flex flex-col gap-4 rounded-2xl border border-line bg-page p-6">
+              <div className="flex items-center gap-3">
+                <Icone d={ICONES[e.icone]} className="size-6 text-ink" />
+                <h3 className="text-lg font-semibold">{e.nome}</h3>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">{e.texto}</p>
+              <div className="rounded-xl border border-line bg-white p-1.5" aria-label={`Exemplo de tabela de consultas: ${e.nome}`} role="group">
+                {e.consultas.map(([nome, duracao, preco]) => (
+                  <LinhaPreco key={nome} nome={nome} duracao={duracao} preco={preco} />
+                ))}
+              </div>
+              <ul className="grid gap-2 text-sm text-muted">
+                {e.itens.map((item) => (
+                  <ItemVisto key={item}>{item}</ItemVisto>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 const GESTAO = [
-  {
-    titulo: "Os números do dia na abertura",
-    texto: "Atendimentos de hoje, reservas dos próximos 7 dias, sinais recebidos e o que falta receber no balcão.",
-  },
-  { titulo: "A semana em uma fileira", texto: "Toque em um dia e a lista mostra só os atendimentos dele, com o próximo cliente em destaque." },
+  { titulo: "Os números do dia na abertura", texto: "Consultas de hoje, reservas dos próximos 7 dias, sinais recebidos e o que falta receber." },
+  { titulo: "A semana em uma fileira", texto: "Toque em um dia e a lista mostra só as consultas dele, com o próximo paciente em destaque." },
   { titulo: "Bloqueios em um clique", texto: "Folga, feriado ou só parte do dia. Os horários somem da sua página na hora." },
-  { titulo: "Serviços e expediente", texto: "Preço, duração e sinal por serviço; dois turnos por dia da semana, folga e antecedência mínima." },
-  { titulo: "Link e QR Code prontos", texto: "Copie o link para a bio do Instagram ou imprima o QR Code para deixar no balcão." },
+  { titulo: "Consultas e expediente", texto: "Preço, duração e sinal por consulta; dois turnos por dia da semana e antecedência mínima." },
+  { titulo: "Link e QR Code prontos", texto: "Copie o link para a bio do Instagram ou imprima o QR Code para a recepção." },
 ];
 
 export function Gestao() {
   return (
-    <section id="gestao" className="scroll-mt-20 bg-fundo py-24" aria-labelledby="titulo-gestao">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1fr_1.05fr]">
+    <section id="gestao" className="scroll-mt-20 py-24" aria-labelledby="titulo-gestao">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-5 lg:grid-cols-[1fr_1.05fr]">
         <PreviaPainel />
         <div>
           <Titulo
             id="titulo-gestao"
-            texto="O painel é a sua recepção: abre no celular entre um cliente e outro e mostra o que importa sem você montar planilha."
+            texto="O painel é a sua recepção: abre no celular entre um paciente e outro e mostra o que importa, sem planilha."
           >
             Gestão e controle do seu dia
           </Titulo>
           <dl className="mt-10 grid gap-6 sm:grid-cols-2">
             {GESTAO.map((g) => (
-              <div key={g.titulo} className="border-l-2 border-marca pl-4">
-                <dt className="font-titulo font-bold">{g.titulo}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-apagado">{g.texto}</dd>
+              <div key={g.titulo} className="border-l-[3px] border-accent pl-4">
+                <dt className="font-semibold">{g.titulo}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-muted">{g.texto}</dd>
               </div>
             ))}
           </dl>
@@ -102,17 +103,17 @@ export function Gestao() {
 
 export function Beneficios() {
   return (
-    <section id="recursos" className="scroll-mt-20 bg-marca py-24 text-tinta" aria-labelledby="titulo-recursos">
+    <section id="recursos" className="scroll-mt-20 border-y border-line bg-white py-24" aria-labelledby="titulo-recursos">
       <div className="mx-auto max-w-7xl px-5">
-        <h2 id="titulo-recursos" className="max-w-3xl font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Menos mensagem para responder, mais horário vendido
+        <h2 id="titulo-recursos" className={`max-w-2xl ${TITULO_SECAO}`}>
+          Menos mensagem para responder, mais tempo com o paciente
         </h2>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           {BENEFICIOS.map((b) => (
-            <article key={b.titulo} className="flex flex-col rounded-3xl bg-white p-6 shadow-xl shadow-tinta/10">
-              <h3 className="font-titulo text-lg font-bold">{b.titulo}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-apagado">{b.texto}</p>
-              <ul className="mt-5 grid gap-2.5 border-t border-linha pt-5 text-sm">
+            <article key={b.titulo} className="flex flex-col gap-3 border-t border-ink pt-5">
+              <h3 className="text-lg font-semibold">{b.titulo}</h3>
+              <p className="text-sm leading-relaxed text-muted">{b.texto}</p>
+              <ul className="mt-1 grid gap-2 text-sm">
                 {b.itens.map((item) => (
                   <ItemVisto key={item}>{item}</ItemVisto>
                 ))}
@@ -127,16 +128,16 @@ export function Beneficios() {
 
 export function Numeros() {
   return (
-    <section className="bg-tinta py-20 text-white" aria-labelledby="titulo-numeros">
+    <section className="py-24" aria-labelledby="titulo-numeros">
       <div className="mx-auto max-w-7xl px-5">
-        <h2 id="titulo-numeros" className="max-w-2xl font-titulo text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 id="titulo-numeros" className="max-w-2xl font-titulo text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]">
           As regras que seguram a sua agenda
         </h2>
-        <dl className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {NUMEROS.map((n) => (
-            <div key={n.valor} className="border-t border-white/15 pt-6">
-              <dt className="font-titulo text-5xl font-extrabold tracking-tight text-marca">{n.valor}</dt>
-              <dd className="mt-3 max-w-[16rem] leading-relaxed text-white/75">{n.texto}</dd>
+            <div key={n.valor} className="flex flex-col-reverse gap-1.5">
+              <dd className="max-w-[16rem] text-sm leading-relaxed text-muted">{n.texto}</dd>
+              <dt className="font-titulo text-5xl font-semibold leading-none tracking-[-0.03em] text-accent">{n.valor}</dt>
             </div>
           ))}
         </dl>
@@ -146,28 +147,30 @@ export function Numeros() {
 }
 
 const IA_PLANOS = [
-  "Responde no WhatsApp a qualquer hora, com os horários que estão livres de verdade.",
-  "Manda o Pix do sinal na conversa e confirma a reserva quando ele cai.",
-  "Usa as mesmas regras da sua agenda: nada de horário duplicado ou fora do expediente.",
-  "Passa a conversa para você quando o cliente pede algo que ela não resolve.",
+  "Responde no WhatsApp a qualquer hora, com os horários livres de verdade.",
+  "Manda o Pix do sinal na conversa e confirma quando ele cai.",
+  "Usa as mesmas regras da sua agenda: nada fora do expediente.",
+  "Passa a conversa para você quando o paciente pede algo que ela não resolve.",
 ];
 
 export function SecaoIA() {
   return (
-    <section id="ia" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24" aria-labelledby="titulo-ia">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+    <section id="ia" className="scroll-mt-20 bg-dark-bg text-dark-text" aria-labelledby="titulo-ia">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-5 py-24 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-tinta px-3 py-1 text-sm font-bold text-marca">Marcaí IA, em breve</p>
-          <h2 id="titulo-ia" className="mt-5 max-w-xl font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Atendimento no WhatsApp, mesmo com a loja fechada
+          <p className="inline-flex items-center rounded-full border border-dark-line px-3 py-1 text-sm text-dark-muted">Marcaí IA · em breve</p>
+          <h2 id="titulo-ia" className={`mt-5 max-w-xl ${TITULO_SECAO}`}>
+            Atendimento no WhatsApp, mesmo com o consultório fechado
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-apagado">
-            O próximo passo do Marcaí é uma assistente que conversa com o seu cliente e agenda por você. Ela ainda está em construção; a conversa ao
-            lado mostra como vai ser.
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-dark-muted">
+            Uma assistente que conversa com o seu paciente e agenda por você. Ela ainda está em construção; a conversa ao lado mostra como vai ser.
           </p>
-          <ul className="mt-8 grid max-w-xl gap-3">
+          <ul className="mt-8 grid max-w-xl gap-2.5 text-[15px] text-[#e7e5e4]">
             {IA_PLANOS.map((p) => (
-              <ItemVisto key={p}>{p}</ItemVisto>
+              <li key={p} className="flex gap-2.5">
+                <span aria-hidden className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[#a8a29e]" />
+                {p}
+              </li>
             ))}
           </ul>
         </div>
@@ -179,17 +182,15 @@ export function SecaoIA() {
 
 export function ComoFunciona() {
   return (
-    <section id="como-funciona" className="scroll-mt-20 bg-fundo py-24" aria-labelledby="titulo-como">
+    <section id="como-funciona" className="scroll-mt-20 py-24" aria-labelledby="titulo-como">
       <div className="mx-auto max-w-7xl px-5">
-        <Titulo id="titulo-como" centro>
-          Do link ao Pix em três passos
-        </Titulo>
-        <ol className="mt-12 grid gap-5 sm:grid-cols-3">
+        <Titulo id="titulo-como">Do link ao Pix em três passos</Titulo>
+        <ol className="mt-12 grid gap-10 sm:grid-cols-3">
           {PASSOS.map((p, i) => (
-            <li key={p.titulo} className="rounded-3xl bg-white p-7 ring-1 ring-linha">
-              <span className="grid size-10 place-items-center rounded-full bg-tinta font-titulo font-bold text-marca">{i + 1}</span>
-              <h3 className="mt-5 font-titulo text-lg font-bold">{p.titulo}</h3>
-              <p className="mt-2 leading-relaxed text-apagado">{p.texto}</p>
+            <li key={p.titulo} className="flex flex-col gap-2.5">
+              <span className="grid size-9 place-items-center rounded-full border border-line-strong text-sm font-semibold">{i + 1}</span>
+              <h3 className="mt-1.5 text-lg font-semibold">{p.titulo}</h3>
+              <p className="leading-relaxed text-muted">{p.texto}</p>
             </li>
           ))}
         </ol>
@@ -200,32 +201,26 @@ export function ComoFunciona() {
 
 export function ChamadaDemo() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24" aria-labelledby="titulo-demo">
-      <div className="grid gap-10 rounded-[2rem] bg-tinta px-6 py-14 text-white sm:px-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+    <section className="mx-auto max-w-7xl px-5 pb-24" aria-labelledby="titulo-demo">
+      <div className="grid gap-10 rounded-3xl border border-line bg-white px-6 py-14 sm:px-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
-          <h2 id="titulo-demo" className="font-titulo text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Experimente como cliente e como dono
+          <h2 id="titulo-demo" className={TITULO_SECAO}>
+            Experimente como paciente e como profissional
           </h2>
-          <p className="mt-4 max-w-xl leading-relaxed text-white/75">
-            Faça uma reserva na página de exemplo, pague o Pix de teste e depois entre no painel para ver o atendimento chegar. Na demonstração, nada
-            é cobrado.
+          <p className="mt-4 max-w-xl leading-relaxed text-muted">
+            Faça uma reserva na página de exemplo, pague o Pix de teste e depois entre no painel para ver a consulta chegar. Na demonstração, nada é
+            cobrado.
           </p>
         </div>
         <div className="grid gap-3">
-          <Link
-            href={`/${DEMO.slug}`}
-            className="flex items-center justify-center gap-2 rounded-xl bg-marca px-6 py-3.5 font-semibold text-tinta transition hover:-translate-y-0.5"
-          >
-            <IconePix /> Agendar como cliente
+          <Link href={`/${DEMO.slug}`} className="botao min-h-12 px-6 text-base">
+            <IconePix /> Agendar como paciente
           </Link>
-          <Link
-            href="/entrar"
-            className="rounded-xl px-6 py-3.5 text-center font-semibold ring-2 ring-white/40 transition hover:bg-white hover:text-tinta"
-          >
+          <Link href="/entrar" className="botao-secundario min-h-12 px-6 text-base">
             Entrar no painel
           </Link>
-          <p className="text-center text-sm text-white/60">
-            Painel: <strong className="text-white">{DEMO.email}</strong> / <strong className="text-white">{DEMO.senha}</strong>
+          <p className="text-center text-sm text-subtle">
+            Painel: <strong className="font-medium text-ink">{DEMO.email}</strong> / <strong className="font-medium text-ink">{DEMO.senha}</strong>
           </p>
         </div>
       </div>
@@ -235,16 +230,16 @@ export function ChamadaDemo() {
 
 export function Rodape() {
   return (
-    <footer className="border-t border-linha py-8">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-sm text-apagado">
+    <footer className="border-t border-line py-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-sm text-muted">
         <Logo />
         <p>
           Projeto de portfólio de{" "}
-          <a href="https://caiobento.vercel.app" className="font-medium text-marca-forte hover:underline">
+          <a href="https://caiobento.vercel.app" className="font-medium text-ink underline underline-offset-2 hover:text-accent">
             Caio Bento
           </a>{" "}
           ·{" "}
-          <a href="https://github.com/caiobento7/agenda" className="font-medium text-marca-forte hover:underline">
+          <a href="https://github.com/caiobento7/agenda" className="font-medium text-ink underline underline-offset-2 hover:text-accent">
             código no GitHub
           </a>
         </p>

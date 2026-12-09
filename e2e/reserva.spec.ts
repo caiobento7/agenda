@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const unico = () => `${Date.now()}${Math.floor(Math.random() * 1000)}`;
 
-/** Escolhe serviço, o primeiro dia aberto e o primeiro horário livre. Devolve o horário escolhido. */
+/** Escolhe a consulta, o primeiro dia aberto e o primeiro horário livre. Devolve o horário escolhido. */
 async function escolherHorario(page: Page, servico: string) {
-  await page.goto("/studio-exemplo");
+  await page.goto("/consultorio-exemplo");
   await page.locator("a", { has: page.getByText(servico, { exact: true }) }).click();
   const regiaoDia = page.getByRole("region", { name: "Dia", exact: true });
   await expect(regiaoDia).toBeVisible();
@@ -23,13 +23,13 @@ async function escolherHorario(page: Page, servico: string) {
   throw new Error("Nenhum horário livre na agenda de demonstração.");
 }
 
-test("cliente reserva, paga o sinal via Pix e a reserva é confirmada", async ({ page }) => {
-  await escolherHorario(page, "Corte");
-  await page.getByLabel("Nome").fill("Cliente Pix");
+test("paciente reserva, paga o sinal via Pix e a reserva é confirmada", async ({ page }) => {
+  await escolherHorario(page, "Primeira consulta");
+  await page.getByLabel("Nome").fill("Paciente Pix");
   await page.getByLabel("E-mail").fill(`pix${unico()}@teste.dev`);
-  await page.getByRole("button", { name: /Reservar e pagar sinal de R\$ 20,00/ }).click();
+  await page.getByRole("button", { name: /Reservar e pagar sinal de R\$ 50,00/ }).click();
 
-  await expect(page).toHaveURL(/\/studio-exemplo\/reserva\/[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(/\/consultorio-exemplo\/reserva\/[0-9a-f-]{36}$/);
   await expect(page.getByText("Aguardando Pix")).toBeVisible();
   await expect(page.getByRole("img", { name: "QR Code do Pix" })).toBeVisible();
   await expect(page.getByLabel("Código Pix copia e cola")).toHaveValue(/^PIX-SIMULADO/);
@@ -39,11 +39,11 @@ test("cliente reserva, paga o sinal via Pix e a reserva é confirmada", async ({
   await expect(page.getByText("Confirmada", { exact: true })).toBeVisible();
 });
 
-test("serviço sem sinal confirma na hora e o horário some da lista", async ({ page }) => {
-  const hora = await escolherHorario(page, "Barba");
+test("consulta sem sinal confirma na hora e o horário some da lista", async ({ page }) => {
+  const hora = await escolherHorario(page, "Retorno");
   const paginaDoDia = page.url().replace(/&hora=.*$/, "");
-  await page.getByLabel("Nome").fill("Cliente Barba");
-  await page.getByLabel("E-mail").fill(`barba${unico()}@teste.dev`);
+  await page.getByLabel("Nome").fill("Paciente Retorno");
+  await page.getByLabel("E-mail").fill(`retorno${unico()}@teste.dev`);
   await page.getByRole("button", { name: "Confirmar reserva" }).click();
   await expect(page.getByText("Tudo certo! Reserva confirmada.")).toBeVisible();
 
@@ -53,9 +53,9 @@ test("serviço sem sinal confirma na hora e o horário some da lista", async ({ 
 
 test("dono entra no painel e vê a reserva", async ({ page }) => {
   const email = `painel${unico()}@teste.dev`;
-  await escolherHorario(page, "Barba");
+  await escolherHorario(page, "Retorno");
   const dia = new URL(page.url()).searchParams.get("data");
-  await page.getByLabel("Nome").fill("Cliente do Painel");
+  await page.getByLabel("Nome").fill("Paciente do Painel");
   await page.getByLabel("E-mail").fill(email);
   await page.getByRole("button", { name: "Confirmar reserva" }).click();
   await expect(page.getByText("Tudo certo! Reserva confirmada.")).toBeVisible();
@@ -79,25 +79,25 @@ test("senha errada não entra e painel sem login volta para o login", async ({ p
   await expect(page.getByText("E-mail ou senha incorretos.")).toBeVisible();
 });
 
-test("novo negócio cria a agenda, cadastra um serviço e ele aparece na página pública", async ({ page }) => {
-  const slug = `estudio-${unico()}`;
+test("novo consultório cria a agenda, cadastra uma consulta e ela aparece na página pública", async ({ page }) => {
+  const slug = `consultorio-${unico()}`;
   await page.goto("/cadastro");
   await page.getByLabel("Seu nome").fill("Rita");
   await page.getByLabel("E-mail").fill(`${slug}@teste.dev`);
   await page.getByLabel("Senha").fill("senha-da-rita");
-  await page.getByLabel("Nome do negócio").fill("Estúdio da Rita");
+  await page.getByLabel("Nome do consultório").fill("Consultório da Rita");
   await page.getByLabel("Endereço da sua página").fill(slug);
   await page.getByRole("button", { name: "Criar minha agenda" }).click();
 
   await expect(page.getByText("Agenda criada!")).toBeVisible();
-  await page.getByLabel("Nome").fill("Design de sobrancelha");
-  await page.getByLabel("Duração (minutos)").fill("40");
-  await page.getByLabel("Preço (R$)").fill("55,00");
-  await page.getByLabel("Sinal Pix (R$)").fill("15,00");
-  await page.getByRole("button", { name: "Adicionar serviço" }).click();
-  await expect(page.getByText("Serviço criado.")).toBeVisible();
+  await page.getByLabel("Nome").fill("Primeira consulta");
+  await page.getByLabel("Duração (minutos)").fill("50");
+  await page.getByLabel("Preço (R$)").fill("200,00");
+  await page.getByLabel("Sinal Pix (R$)").fill("50,00");
+  await page.getByRole("button", { name: "Adicionar consulta" }).click();
+  await expect(page.getByText("Consulta criada.")).toBeVisible();
 
   await page.goto(`/${slug}`);
-  await expect(page.getByRole("heading", { name: "Estúdio da Rita" })).toBeVisible();
-  await expect(page.locator("a", { has: page.getByText("Design de sobrancelha", { exact: true }) })).toContainText("R$ 55,00");
+  await expect(page.getByRole("heading", { name: "Consultório da Rita" })).toBeVisible();
+  await expect(page.locator("a", { has: page.getByText("Primeira consulta", { exact: true }) })).toContainText("R$ 200,00");
 });

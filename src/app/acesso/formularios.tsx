@@ -73,7 +73,7 @@ export function FormularioEntrar() {
       {estado.erro && <Aviso>{estado.erro}</Aviso>}
       <Campo nome="email" rotulo="E-mail" tipo="email" valor={estado.valores.email} auto="email" placeholder="voce@exemplo.com" />
       <Campo nome="senha" rotulo="Senha" tipo="password" auto="current-password" placeholder="Sua senha" />
-      <button className="botao mt-1 w-full !py-3 shadow-lg shadow-marca/20" disabled={enviando}>
+      <button className="botao mt-1 min-h-12 w-full" disabled={enviando}>
         {enviando ? "Entrando…" : "Entrar"}
       </button>
       <Separador>ou</Separador>
@@ -87,8 +87,8 @@ export function FormularioEntrar() {
 export function BotaoDemonstracao() {
   const { pending } = useFormStatus();
   return (
-    <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-tinta px-4 py-3 text-sm font-bold text-white transition hover:bg-tinta/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-forte disabled:opacity-60" disabled={pending}>
-      {pending ? "Abrindo o Studio Exemplo…" : "Abrir a demonstração"}
+    <button className="botao-secundario min-h-12 w-full disabled:opacity-60" disabled={pending}>
+      {pending ? "Abrindo o Consultório Exemplo…" : "Abrir a demonstração"}
       {!pending && <span aria-hidden>→</span>}
     </button>
   );
@@ -102,7 +102,7 @@ export function FormularioCadastro() {
       {estado.erro && <Aviso>{estado.erro}</Aviso>}
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo nome="nome" rotulo="Seu nome" valor={v.nome} auto="name" placeholder="Rita Souza" />
-        <Campo nome="nomeNegocio" rotulo="Nome do negócio" valor={v.nomeNegocio} placeholder="Estúdio da Rita" />
+        <Campo nome="nomeNegocio" rotulo="Nome do consultório" valor={v.nomeNegocio} placeholder="Consultório da Rita" />
       </div>
       <Campo nome="email" rotulo="E-mail" tipo="email" valor={v.email} auto="email" placeholder="voce@exemplo.com" />
       <Campo nome="senha" rotulo="Senha" tipo="password" auto="new-password" min={8} dica="Pelo menos 8 caracteres." />
@@ -111,10 +111,10 @@ export function FormularioCadastro() {
         rotulo="Endereço da sua página"
         valor={v.slug}
         prefixo="marcai.app/"
-        placeholder="estudio-da-rita"
-        dica="Só letras minúsculas, números e hífen. É o link que você manda para os clientes."
+        placeholder="consultorio-da-rita"
+        dica="Só letras minúsculas, números e hífen. É o link que você manda para os pacientes."
       />
-      <button className="botao mt-1 w-full !py-3 shadow-lg shadow-marca/20" disabled={enviando}>
+      <button className="botao mt-1 min-h-12 w-full" disabled={enviando}>
         {enviando ? "Criando…" : "Criar minha agenda"}
       </button>
       <p className="text-center text-sm text-apagado">
