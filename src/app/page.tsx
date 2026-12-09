@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconePix } from "@/components/icones";
 import { SeloPix } from "@/components/negocio";
 import { Logo } from "@/components/ui";
 import { DEMO } from "@/lib/demonstracao";
@@ -97,9 +98,7 @@ function Previa() {
 
       <div className="absolute -right-3 -top-7 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-marca/15 ring-1 ring-linha sm:-right-10">
         <span className="grid size-9 place-items-center rounded-full bg-pix text-white">
-          <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor">
-            <path d="M8 1.2 14.8 8 8 14.8 1.2 8Z" />
-          </svg>
+          <IconePix />
         </span>
         <div>
           <p className="text-xs text-apagado">Pix recebido</p>
