@@ -64,12 +64,12 @@ export function SimularPagamento({ reservaId }: { reservaId: string }) {
   const router = useRouter();
   const [enviando, setEnviando] = useState(false);
   return (
-    <div className="mt-5 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+    <div className="mt-5 rounded-xl border border-dashed border-line-strong bg-page p-4 text-sm text-muted">
       <p>Modo demonstração: este Pix não cobra nada.</p>
       <button
         type="button"
         disabled={enviando}
-        className="botao mt-2 !bg-amber-600 hover:!bg-amber-700"
+        className="botao-secundario mt-3"
         onClick={async () => {
           setEnviando(true);
           await fetch(`/api/reservas/${reservaId}/simular`, { method: "POST" });

@@ -31,7 +31,7 @@ export async function acaoSalvarServico(f: FormData) {
   const { negocio } = await exigirConta();
   const id = texto(f, "id") || undefined;
   const r = await salvarServico(negocio.id, { nome: texto(f, "nome"), duracaoMin: texto(f, "duracaoMin"), preco: texto(f, "preco"), sinal: texto(f, "sinal") }, id);
-  voltar("/painel/servicos", r, id ? "Serviço atualizado." : "Serviço criado.");
+  voltar("/painel/servicos", r, id ? "Consulta atualizada." : "Consulta criada.");
 }
 
 export async function acaoAlternarServico(f: FormData) {

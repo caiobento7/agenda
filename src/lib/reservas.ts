@@ -133,7 +133,7 @@ export async function criarReserva(slug: string, entrada: DadosReserva, agora = 
         .select()
         .from(schema.servicos)
         .where(and(eq(schema.servicos.id, dados.servicoId), eq(schema.servicos.ativo, true)));
-      if (!servico) throw new ErroReserva("servico_invalido", "Serviço não encontrado.");
+      if (!servico) throw new ErroReserva("servico_invalido", "Consulta não encontrada.");
 
       const regras = await regrasDoNegocio(tx, negocio);
       const data = partesLocais(inicio, negocio.fuso).data;

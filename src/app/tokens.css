@@ -1,0 +1,72 @@
+/* Marcaí para consultórios: tokens de design (fonte da verdade das cores, fontes e raios).
+   Vem do handoff do redesign (canvas https://claude.ai/artifact/5LwgyGpXpinXtr9cQUqBuN).
+
+   Os nomes --radius-* e --font-sans coincidem com os do tema do Tailwind de propósito: como este
+   arquivo fica fora de camada, ele vence o tema e rounded-lg, font-sans etc. passam a usar estes
+   valores. As cores ganham nomes de utilitário no @theme do globals.css. */
+
+:root {
+  /* Cor de destaque (única). Alternativas testadas: #C2410C, #4338CA, #1C1917 */
+  --accent: #0f766e;
+  --accent-soft: #f1f6f4; /* fundo de item selecionado, avisos */
+  --on-accent: #ffffff;
+
+  /* Base */
+  --bg: #fbfaf7; /* fundo da página */
+  --surface: #ffffff; /* cartões */
+  --surface-muted: #f1efea; /* avatar, item ativo do menu, painel lateral */
+  --surface-subtle: #f5f3ef; /* blocos de duração/data, prefixo de input */
+
+  /* Texto */
+  --ink: #1c1917; /* texto principal e botão primário */
+  --text-muted: #57534e; /* texto secundário */
+  --text-subtle: #78716c; /* legendas, labels pequenos */
+  --text-disabled: #a8a29e; /* dias fechados */
+
+  /* Bordas */
+  --border: #ece9e3; /* cartões, divisórias principais */
+  --border-soft: #f1efea; /* divisórias internas de lista */
+  --border-input: #e4e0d8; /* inputs, pills, botões pequenos */
+  --border-strong: #d6d3d1; /* botão secundário */
+
+  /* Status */
+  --success-bg: #ecf5f2;
+  --success-fg: #0f5f58; /* Confirmada */
+  --warning-bg: #fdf2e7;
+  --warning-fg: #9a3412; /* Aguardando Pix */
+  /* Fora do handoff, mas o app precisa: erro de formulário e Pix pago depois do prazo. */
+  --danger-bg: #fbeeec;
+  --danger-fg: #a1271b;
+
+  /* Iniciais do avatar */
+  --avatar-fg: #44403c;
+
+  /* Faixa escura (Marcaí IA) */
+  --dark-bg: #1c1917;
+  --dark-surface: #292524;
+  --dark-border: #44403c;
+  --dark-text: #fafaf9;
+  --dark-text-muted: #d6d3d1;
+
+  /* Tipografia: Inter e Inter Tight vêm do next/font (layout.tsx), que expõe --fonte e
+     --fonte-titulo com o nome interno de cada fonte. */
+  --font-sans: var(--fonte), "Inter", system-ui, sans-serif;
+  --font-display: var(--fonte-titulo), var(--fonte), "Inter Tight", sans-serif;
+
+  /* Raios */
+  --radius-sm: 8px; /* botões pequenos */
+  --radius-md: 10px; /* inputs, horários */
+  --radius-lg: 12px; /* botões principais */
+  --radius-xl: 14px; /* cartões (paciente) */
+  --radius-2xl: 16px; /* cartões (painel) */
+  --radius-3xl: 20px; /* cartões de destaque (landing) */
+  --radius-pill: 999px;
+
+  /* Sombras (só cartões de destaque) */
+  --shadow-card: 0 16px 40px rgba(28, 25, 23, 0.06);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 40px;
+  --sidebar: 220px;
+}

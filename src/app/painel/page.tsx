@@ -29,7 +29,7 @@ function ListaDoDia({ titulo, id, linhas, fuso, proximaId }: { titulo: string; i
       <h3 className="flex items-center justify-between border-b border-linha px-4 py-3 text-sm font-semibold sm:px-5">
         <span className="first-letter:uppercase">{titulo}</span>
         <span className="text-xs font-medium text-apagado">
-          {linhas.length} {linhas.length === 1 ? "atendimento" : "atendimentos"}
+          {linhas.length} {linhas.length === 1 ? "consulta" : "consultas"}
         </span>
       </h3>
       <ul className="divide-y divide-linha">
@@ -85,10 +85,10 @@ export default async function Agenda({ searchParams }: Props) {
         <CabecalhoPagina titulo="Agenda" descricao={formatarDataLonga(instanteLocal(hoje, 12 * 60, fuso)!, fuso)} />
 
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          <Indicador destaque rotulo="Hoje" valor={String(deHoje.length)} detalhe={deHoje.length === 1 ? "atendimento" : "atendimentos"} />
+          <Indicador rotulo="Hoje" valor={String(deHoje.length)} detalhe={deHoje.length === 1 ? "consulta" : "consultas"} />
           <Indicador rotulo="Próximos 7 dias" valor={String(naSemana)} detalhe="reservas na agenda" />
           <Indicador rotulo="Sinais recebidos" valor={formatarReais(sinais)} detalhe={`em ${confirmadas.length} confirmadas`} />
-          <Indicador rotulo="No atendimento" valor={formatarReais(noAtendimento)} detalhe="a receber no balcão" />
+          <Indicador rotulo="No atendimento" valor={formatarReais(noAtendimento)} detalhe="a receber no consultório" />
         </div>
 
         <Semana dias={periodo} fuso={fuso} hoje={hoje} selecionado={dia} />
@@ -108,7 +108,7 @@ export default async function Agenda({ searchParams }: Props) {
             <ListaDoDia titulo={tituloDoDia} id={`dia-${dia}`} linhas={doDia} fuso={fuso} proximaId={ehHoje ? proxima?.reserva.id : undefined} />
           ) : (
             <div className="rounded-3xl bg-white px-5 py-10 text-center ring-1 ring-linha">
-              <p className="font-titulo font-bold">{ehHoje ? "Nenhum atendimento hoje" : "Dia livre"}</p>
+              <p className="font-titulo font-bold">{ehHoje ? "Nenhuma consulta hoje" : "Dia livre"}</p>
               <p className="mx-auto mt-1 max-w-sm text-sm text-apagado">Divulgue o link da sua página: quem agendar aparece aqui na hora.</p>
             </div>
           )}

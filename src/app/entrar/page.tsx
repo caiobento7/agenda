@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Entrar" };
 
 type Props = { searchParams: Promise<{ demonstracao?: string }> };
 
-const NA_DEMONSTRACAO = ["Agenda de hoje e da semana", "Sinais Pix recebidos", "Serviços e expediente prontos"];
+const NA_DEMONSTRACAO = ["Agenda de hoje e da semana", "Sinais Pix recebidos", "Consultas e expediente prontos"];
 
 export default async function Entrar({ searchParams }: Props) {
   const { demonstracao } = await searchParams;
@@ -20,7 +20,7 @@ export default async function Entrar({ searchParams }: Props) {
         <p id="titulo-demo" className="font-titulo text-base font-bold">
           Só quer conhecer?
         </p>
-        <p className="mt-1 text-sm text-apagado">Entre no Studio Exemplo, uma barbearia de mentira com tudo preenchido.</p>
+        <p className="mt-1 text-sm text-apagado">Entre no Consultório Exemplo, um consultório de mentira com tudo preenchido.</p>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {NA_DEMONSTRACAO.map((item) => (
             <li key={item} className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold ring-1 ring-linha">

@@ -56,7 +56,7 @@ export function Carrossel({ slides }: { slides: Slide[] }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocoDentro(false);
       }}
     >
-      <div className="grid">
+      <div className="grid grid-cols-[minmax(0,1fr)]">
         {slides.map((s, i) => (
           <div
             key={s.id}
@@ -86,13 +86,13 @@ export function Carrossel({ slides }: { slides: Slide[] }) {
                 aria-controls={`slide-${s.id}`}
                 tabIndex={ativo ? 0 : -1}
                 onClick={() => irPara(i)}
-                className={`group grid gap-2 rounded-lg pb-1 text-left text-xs font-semibold transition sm:text-sm ${ativo ? "text-tinta" : "text-tinta/60 hover:text-tinta"}`}
+                className={`group grid gap-2 rounded-lg pb-1 text-left text-xs font-semibold transition sm:text-sm ${ativo ? "text-ink" : "text-subtle hover:text-ink"}`}
               >
-                <span className="relative block h-1 overflow-hidden rounded-full bg-tinta/15">
+                <span className="relative block h-[3px] overflow-hidden rounded-full bg-line-soft">
                   {ativo && (
                     <span
                       key={`${s.id}-${atual}`}
-                      className={`absolute inset-0 origin-left rounded-full bg-tinta ${semMovimento ? "" : "animate-progresso"}`}
+                      className={`absolute inset-0 origin-left rounded-full bg-accent ${semMovimento ? "" : "animate-progresso"}`}
                       style={{ animationPlayState: parado ? "paused" : "running" }}
                       onAnimationEnd={() => irPara(i + 1)}
                     />
@@ -100,7 +100,7 @@ export function Carrossel({ slides }: { slides: Slide[] }) {
                 </span>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   {s.aba}
-                  {s.selo && <span className="rounded-full bg-tinta px-2 py-0.5 text-[10px] font-bold text-marca">{s.selo}</span>}
+                  {s.selo && <span className="pilula border border-line-input px-2 py-0.5 text-[10px] text-muted">{s.selo}</span>}
                 </span>
               </button>
             );
@@ -111,7 +111,7 @@ export function Carrossel({ slides }: { slides: Slide[] }) {
             type="button"
             onClick={() => setPausado((p) => !p)}
             aria-label={pausado ? "Continuar a troca automática" : "Pausar a troca automática"}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-tinta/10 text-tinta transition hover:bg-tinta/20"
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-line-input bg-white text-ink transition hover:bg-surface-subtle"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="currentColor">
               {pausado ? <path d="M8 5.5v13l10.5-6.5L8 5.5Z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}

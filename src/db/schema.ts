@@ -11,7 +11,7 @@ export const usuarios = pgTable("usuarios", {
   criadoEm: criadoEm(),
 });
 
-/** Cada negócio (barbearia, estúdio, personal) é um "inquilino": os dados dele ficam isolados por RLS. */
+/** Cada negócio (um consultório, por exemplo) é um "inquilino": os dados dele ficam isolados por RLS. */
 export const negocios = pgTable("negocios", {
   id: uuid("id").primaryKey().defaultRandom(),
   donoId: uuid("dono_id")

@@ -1,46 +1,48 @@
 import Link from "next/link";
 import type { LinhaHorario } from "@/lib/agenda/horario-de-funcionamento";
-import { comoChegar, type ContatoLoja, formatarWhatsapp, mapaEmbutido } from "@/lib/contato";
+import { comoChegar, type ContatoLoja, formatarWhatsapp } from "@/lib/contato";
 import { IconeInstagram, IconePix, IconeWhatsapp } from "./icones";
-import { SimboloMarcai } from "./ui";
-
-function iniciaisDe(nome: string) {
-  return nome
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]!.toUpperCase())
-    .join("");
-}
+import { MarcaMarcai } from "./marca";
+import { Iniciais } from "./ui";
 
 export function IconeCadeado() {
   return (
-    <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
       <rect x="4" y="9" width="12" height="8" rx="2" />
       <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
     </svg>
   );
 }
 
-function IconeLocal() {
+function IconeLocal({ className = "size-4" }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 20 20" className="size-4 shrink-0" fill="currentColor">
-      <path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Zm0-7.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      className={`shrink-0 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    >
+      <path d="M10 17.5s5.5-4.9 5.5-9.2a5.5 5.5 0 1 0-11 0c0 4.3 5.5 9.2 5.5 9.2Z" />
+      <circle cx="10" cy="8.3" r="2" />
     </svg>
   );
 }
 
-/** Símbolo do Pix no verde do Pix, para marcar o que é pago via Pix. */
+/** Marca o que é pago via Pix: texto curto na cor de destaque, sem fundo cheio. */
 export function SeloPix({ texto = "Pix" }: { texto?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-pix-suave px-2.5 py-1 text-xs font-semibold text-pix-forte">
+    <span className="pilula bg-accent-soft text-accent">
       <IconePix className="size-3.5" />
       {texto}
     </span>
   );
 }
 
-const PILULA = "inline-flex min-w-0 items-center gap-2 rounded-full bg-sobre-marca/10 px-3.5 py-2 text-sm font-semibold transition-colors";
+const PILULA =
+  "inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full sm:min-h-9 border border-line-input bg-white px-3 py-1.5 text-[13px] text-muted transition-colors";
 
 /** WhatsApp e Instagram da loja. Com dados de exemplo, aparecem iguais mas não levam a lugar nenhum. */
 function Contatos({ contato }: { contato: ContatoLoja }) {
@@ -61,8 +63,8 @@ function Contatos({ contato }: { contato: ContatoLoja }) {
     },
   ];
   return (
-    <div className="mt-5">
-      <ul className="flex flex-wrap gap-2">
+    <div className="mt-4">
+      <ul className="flex flex-wrap gap-1.5">
         {itens.map((i) => (
           <li key={i.chave}>
             {contato.exemplo ? (
@@ -76,7 +78,7 @@ function Contatos({ contato }: { contato: ContatoLoja }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${i.rotulo}: ${i.texto}`}
-                className={`${PILULA} hover:bg-sobre-marca/20`}
+                className={`${PILULA} hover:border-line-strong hover:text-ink`}
               >
                 {i.icone}
                 {i.texto}
@@ -85,22 +87,22 @@ function Contatos({ contato }: { contato: ContatoLoja }) {
           </li>
         ))}
         <li className="min-w-0 lg:hidden">
-          <a href="#mapa-loja" className={`${PILULA} max-w-full hover:bg-sobre-marca/20`}>
+          <a href="#mapa-loja" className={`${PILULA} max-w-full hover:border-line-strong hover:text-ink`}>
             <IconeLocal />
             <span className="truncate">
-              {contato.endereco}, {contato.bairroCidade.split(",")[0]}
+              {contato.endereco} · {contato.bairroCidade.split(",")[0]}
             </span>
           </a>
         </li>
       </ul>
-      {contato.exemplo && <p className="mt-2 text-xs font-medium text-sobre-marca/70">Endereço, WhatsApp e Instagram de exemplo.</p>}
+      {contato.exemplo && <p className="mt-2 text-xs text-subtle">Endereço, WhatsApp e Instagram de exemplo.</p>}
     </div>
   );
 }
 
 /**
- * O mapa da loja com o endereço embaixo. O cartão inteiro abre a rota no Google Maps. No computador
- * fica no topo; no celular, no fim da página, para não empurrar os serviços para baixo.
+ * Endereço do consultório num cartão compacto. O cartão inteiro abre a rota no Google Maps; sem mapa
+ * embutido, para não depender de um iframe de terceiro que pode não carregar.
  */
 export function MapaLoja({ contato }: { contato: ContatoLoja }) {
   return (
@@ -108,32 +110,25 @@ export function MapaLoja({ contato }: { contato: ContatoLoja }) {
       href={comoChegar(contato)}
       target="_blank"
       rel="noreferrer"
-      className="group block overflow-hidden rounded-2xl bg-white text-tinta shadow-[0_16px_36px_-16px_rgb(28_18_16/0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tinta"
+      className="group block rounded-xl border border-line bg-white text-ink transition hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <iframe
-        title={`Mapa: ${contato.endereco}`}
-        src={mapaEmbutido(contato)}
-        loading="lazy"
-        tabIndex={-1}
-        className="pointer-events-none block h-36 w-full border-0 sm:h-40"
-      />
-      <span className="flex items-center gap-3 px-4 py-3 text-sm">
-        <span className="text-marca-forte">
+      <span className="flex min-h-14 items-center gap-3 px-4 py-3 text-sm">
+        <span className="text-subtle">
           <IconeLocal />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{contato.endereco}</span>
-          <span className="block truncate text-apagado">{contato.bairroCidade}</span>
+          <span className="block truncate font-medium">{contato.endereco}</span>
+          <span className="block truncate text-[13px] text-subtle">{contato.bairroCidade}</span>
         </span>
-        <span className="shrink-0 font-semibold text-marca-forte group-hover:underline">Como chegar</span>
+        <span className="shrink-0 text-[13px] font-medium text-ink underline-offset-2 group-hover:underline">Como chegar</span>
       </span>
     </a>
   );
 }
 
 /**
- * Topo das páginas do cliente: uma faixa baixa, de ponta a ponta, com o nome do negócio e, quando
- * tem, como achar e falar com a loja.
+ * Topo das páginas do paciente: faixa branca de ponta a ponta, com borda embaixo, o nome do negócio
+ * e, quando tem, como achar e falar com o consultório.
  */
 export function CabecalhoNegocio({
   nome,
@@ -147,21 +142,20 @@ export function CabecalhoNegocio({
   contato?: ContatoLoja | null;
 }) {
   return (
-    <header className="relative overflow-hidden bg-marca text-sobre-marca">
-      <span aria-hidden className="absolute -left-32 -top-40 size-[28rem] rounded-full bg-marca-viva/70 blur-3xl" />
-      <div className="relative mx-auto grid max-w-[90rem] gap-6 px-4 py-6 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-center lg:gap-10">
+    <header className="border-b border-line bg-white">
+      <div className="mx-auto grid max-w-[90rem] gap-6 px-5 py-6 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-10">
         <div className="min-w-0">
-          <div className="flex items-center gap-4 sm:gap-5">
+          <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href={`/${slug}`}
               aria-label={`Página de ${nome}`}
-              className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sobre-marca font-titulo text-lg font-extrabold text-marca sm:size-[4.5rem] sm:text-2xl"
+              className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {iniciaisDe(nome)}
+              <Iniciais nome={nome} className="size-12 text-base sm:size-14 sm:text-lg" />
             </Link>
             <div className="min-w-0">
-              <h1 className="font-titulo text-3xl font-extrabold leading-none tracking-tight [overflow-wrap:anywhere] sm:text-5xl">{nome}</h1>
-              <p className="mt-2 text-sm font-medium text-sobre-marca/80 sm:text-base">{subtitulo}</p>
+              <h1 className="font-titulo text-xl font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-3xl">{nome}</h1>
+              <p className="mt-1 text-sm text-muted">{subtitulo}</p>
             </div>
           </div>
           {contato && <Contatos contato={contato} />}
@@ -171,7 +165,7 @@ export function CabecalhoNegocio({
             <MapaLoja contato={contato} />
           </div>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-sobre-marca/75 lg:justify-self-end">
+          <span className="inline-flex items-center gap-1.5 text-sm text-subtle lg:justify-self-end">
             <IconeCadeado />
             Agendamento seguro
           </span>
@@ -181,21 +175,21 @@ export function CabecalhoNegocio({
   );
 }
 
-/** A semana de funcionamento, com o grupo de hoje em destaque. Cada faixa de horas numa linha. */
+/** A semana de funcionamento, com o grupo de hoje marcado. Cada faixa de horas numa linha. */
 export function CartaoHorario({ linhas }: { linhas: LinhaHorario[] }) {
   return (
-    <section aria-labelledby="titulo-funcionamento" className="rounded-3xl bg-white p-5 ring-1 ring-linha">
-      <h2 id="titulo-funcionamento" className="font-titulo text-base font-bold tracking-tight">
-        Horário de funcionamento
+    <section aria-labelledby="titulo-funcionamento" className="rounded-xl border border-line bg-white p-4 sm:p-5">
+      <h2 id="titulo-funcionamento" className="text-[15px] font-semibold">
+        Horário de atendimento
       </h2>
-      <dl className="mt-3 grid gap-1 text-sm">
+      <dl className="mt-2 text-sm">
         {linhas.map((l) => (
-          <div key={l.dias} className={`-mx-2 flex justify-between gap-4 rounded-lg px-2 py-1.5 ${l.hoje ? "bg-marca-suave" : ""}`}>
-            <dt className="font-semibold">
+          <div key={l.dias} className="flex justify-between gap-4 border-t border-line-soft py-2.5 first:border-t-0">
+            <dt className={l.hoje ? "font-semibold" : ""}>
               {l.dias}
-              {l.hoje && <span className="ml-1.5 text-xs font-bold text-marca-forte">hoje</span>}
+              {l.hoje && <span className="ml-1.5 text-xs font-medium text-accent">hoje</span>}
             </dt>
-            <dd className={`text-right tabular-nums ${l.horas ? "" : "text-apagado"}`}>
+            <dd className={`text-right tabular-nums ${l.horas ? "text-muted" : "text-subtle"}`}>
               {l.horas
                 ? l.horas.split(" e ").map((faixa) => (
                     <span key={faixa} className="block">
@@ -217,11 +211,11 @@ export function SeloMarcai() {
     <footer className="flex justify-center pb-10">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs text-apagado ring-1 ring-linha transition hover:text-tinta hover:ring-marca"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs text-subtle transition hover:border-line-strong hover:text-ink"
       >
         Agendado com
-        <SimboloMarcai className="size-4" />
-        <span className="font-titulo text-[13px] font-bold tracking-tight text-tinta">marcaí</span>
+        <span className="sr-only">Marcaí</span>
+        <MarcaMarcai className="h-[26px] text-ink" />
       </Link>
     </footer>
   );

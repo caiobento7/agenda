@@ -16,7 +16,7 @@ export function servicosDoNegocio(negocioId: string) {
 }
 
 const esquemaServico = z.object({
-  nome: z.string().trim().min(2, "Informe o nome do serviço.").max(60),
+  nome: z.string().trim().min(2, "Informe o nome da consulta.").max(60),
   duracaoMin: z.coerce.number().int().min(5, "Duração mínima de 5 minutos.").max(600),
   preco: z.string(),
   sinal: z.string(),

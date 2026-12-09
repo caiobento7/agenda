@@ -43,9 +43,9 @@ export default async function PaginaPublica({ params, searchParams }: Props) {
 
   return (
     <div className={`min-h-dvh bg-fundo ${comRodape ? "pb-20 lg:pb-0" : ""}`}>
-      <CabecalhoNegocio nome={negocio.nome} slug={slug} subtitulo="Escolha o serviço e o horário. Leva menos de um minuto." contato={contato} />
+      <CabecalhoNegocio nome={negocio.nome} slug={slug} subtitulo="Escolha a consulta e o horário. Leva menos de um minuto." contato={contato} />
 
-      <div className="sticky top-0 z-20 border-b border-linha bg-white/90 backdrop-blur">
+      <div className="sticky top-0 z-20 border-b border-line bg-page/95 backdrop-blur">
         <div className="mx-auto flex max-w-[90rem] items-center gap-6 px-4 py-3.5 sm:px-8">
           <Etapas feitas={[!!servico, !!data, !!horario, false]} />
           <span className="hidden shrink-0 items-center gap-1.5 text-sm font-medium text-apagado lg:inline-flex">
@@ -59,7 +59,7 @@ export default async function PaginaPublica({ params, searchParams }: Props) {
         <main className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
           {escolha.erro && <Aviso>{escolha.erro}</Aviso>}
 
-          <Passo titulo="Serviço" id="passo-servico" detalhe={servico ? null : "O que você quer agendar?"}>
+          <Passo titulo="Consulta" id="passo-servico" detalhe={servico ? null : "O que você quer agendar?"}>
             {servico ? (
               <ServicoEscolhido servico={servico} hrefTrocar={link(data ? { data } : {}, "passo-servico")} />
             ) : (
@@ -136,12 +136,12 @@ export default async function PaginaPublica({ params, searchParams }: Props) {
                     <input id="telefone" name="telefone" type="tel" autoComplete="tel" className="campo !py-3" placeholder="(21) 99999-0000" />
                   </div>
                 </div>
-                <button type="submit" className="botao mt-2 w-full !rounded-full !py-3.5 text-base shadow-lg shadow-marca/25">
+                <button type="submit" className={`${servico.sinalCentavos > 0 ? "botao-pix" : "botao"} mt-2 min-h-12 w-full text-base`}>
                   {servico.sinalCentavos > 0 ? `Reservar e pagar sinal de ${formatarReais(servico.sinalCentavos)}` : "Confirmar reserva"}
                 </button>
                 <p className="text-center text-xs text-apagado">
                   {servico.sinalCentavos > 0
-                    ? `O horário fica guardado por ${PRAZO_PIX_MIN} minutos enquanto você paga o Pix. O restante é pago no atendimento.`
+                    ? `O horário fica guardado por ${PRAZO_PIX_MIN} minutos enquanto você paga o Pix. O restante é pago no consultório.`
                     : "Você recebe a confirmação por e-mail na hora."}
                 </p>
               </form>

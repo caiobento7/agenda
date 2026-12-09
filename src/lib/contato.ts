@@ -14,17 +14,17 @@ export type ContatoLoja = {
 };
 
 /**
- * Por enquanto só o Studio Exemplo tem contato, e é de mentira: serve para ver como a página fica.
+ * Por enquanto só o Consultório Exemplo tem contato, e é de mentira: serve para ver como a página fica.
  * Quando endereço, WhatsApp e Instagram forem para o cadastro do negócio, isto passa a vir do banco.
  */
 const CONTATO_DE_EXEMPLO: Record<string, ContatoLoja> = {
-  "studio-exemplo": {
+  "consultorio-exemplo": {
     endereco: "Rua Voluntários da Pátria, 190",
     bairroCidade: "Botafogo, Rio de Janeiro",
     latitude: -22.9519,
     longitude: -43.1867,
     whatsapp: "5521999990000",
-    instagram: "studioexemplo",
+    instagram: "consultorioexemplo",
     exemplo: true,
   },
 };
@@ -40,16 +40,6 @@ export function formatarWhatsapp(numero: string) {
 
 function enderecoCompleto(c: Pick<ContatoLoja, "endereco" | "bairroCidade">) {
   return `${c.endereco}, ${c.bairroCidade}`;
-}
-
-/**
- * Mapa do Google Maps embutido, sem chave de API, com o pino vermelho no endereço. Aponta direto
- * para /maps/embed: o endereço curto (/maps?output=embed) redireciona com X-Frame-Options e o
- * navegador pode recusar o iframe.
- */
-export function mapaEmbutido(c: Pick<ContatoLoja, "endereco" | "bairroCidade">) {
-  const busca = encodeURIComponent(enderecoCompleto(c));
-  return `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${busca}!6i16!3m1!1spt-BR!5m1!1spt-BR`;
 }
 
 export function comoChegar(c: Pick<ContatoLoja, "endereco" | "bairroCidade">) {

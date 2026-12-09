@@ -1,9 +1,10 @@
-import { IconePix, IconeWhatsapp } from "@/components/icones";
-import { ICONES } from "./conteudo";
+import { IconePix } from "@/components/icones";
+import { Iniciais } from "@/components/ui";
 
 /**
  * Prévias da interface desenhadas em HTML, com valores de exemplo. São decorativas (aria-hidden):
- * o texto ao lado de cada uma diz o que ela mostra.
+ * o texto ao lado de cada uma diz o que ela mostra. Superfícies neutras; a cor de destaque só no
+ * que está selecionado, nas etapas e no botão de pagar.
  */
 
 export function Icone({ d, className = "size-5" }: { d: string; className?: string }) {
@@ -14,7 +15,7 @@ export function Icone({ d, className = "size-5" }: { d: string; className?: stri
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -23,138 +24,132 @@ export function Icone({ d, className = "size-5" }: { d: string; className?: stri
   );
 }
 
+/** Cartão de destaque da página inicial: branco, com borda e a única sombra do site. */
 function Moldura({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`overflow-hidden rounded-[1.75rem] bg-white shadow-2xl shadow-tinta/25 ring-1 ring-tinta/10 ${className}`}>{children}</div>;
+  return <div className={`overflow-hidden rounded-3xl border border-line bg-white text-ink shadow-card ${className}`}>{children}</div>;
 }
 
-/** Linha da tabela de preços, igual à da página de agendar. */
+/** Linha da tabela de preços, como na página de agendar. */
 export function LinhaPreco({ nome, duracao, preco, ativo = false }: { nome: string; duracao: string; preco: string; ativo?: boolean }) {
   return (
-    <div className={`flex items-baseline gap-2 rounded-xl px-2.5 py-2 text-sm ${ativo ? "bg-marca-suave" : ""}`}>
-      <span className="font-semibold">{nome}</span>
-      <span className="text-xs text-apagado">{duracao}</span>
-      <span aria-hidden className="mx-1 flex-1 translate-y-[-3px] border-b-2 border-dotted border-linha" />
-      <span className="font-bold tabular-nums">{preco}</span>
+    <div className={`flex items-baseline gap-2 rounded-md px-2.5 py-2 text-sm ${ativo ? "bg-accent-soft text-accent ring-[1.5px] ring-accent" : ""}`}>
+      <span className="min-w-0 font-medium">{nome}</span>
+      <span className={`shrink-0 whitespace-nowrap text-xs ${ativo ? "" : "text-subtle"}`}>{duracao}</span>
+      <span aria-hidden className="mx-1 min-w-2 flex-1 translate-y-[-3px] border-b border-dotted border-line-strong" />
+      <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums">{preco}</span>
     </div>
   );
 }
 
+const HORARIOS = ["08:00", "08:30", "09:30", "10:30", "13:00", "14:00", "15:30", "16:30"];
+const ESCOLHIDO = "10:30";
+
 export function PreviaAgendamento() {
   return (
-    <div className="relative mx-auto w-full max-w-md" aria-hidden>
+    <div className="mx-auto w-full max-w-md" aria-hidden>
       <Moldura>
-        <div className="flex items-center gap-3 bg-tinta px-5 py-4 text-white">
-          <span className="grid size-10 place-items-center rounded-xl bg-marca font-titulo text-sm font-extrabold text-tinta">SE</span>
+        <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+          <Iniciais nome="Ana Ribeiro" className="size-10 text-sm" />
           <div>
-            <p className="font-titulo text-base font-bold leading-tight">Studio Exemplo</p>
-            <p className="text-xs text-white/60">Botafogo, Rio de Janeiro</p>
+            <p className="font-titulo text-base font-semibold leading-tight tracking-[-0.02em]">Dra. Ana Ribeiro</p>
+            <p className="text-xs text-subtle">Nutricionista · Botafogo, Rio de Janeiro</p>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 border-b border-linha px-5 py-3 text-[11px] font-semibold text-apagado">
-          {["Serviço", "Dia", "Horário", "Dados"].map((etapa, i) => (
-            <span key={etapa} className="flex flex-1 items-center gap-1.5">
-              <span
-                className={`grid size-5 shrink-0 place-items-center rounded-full ${i < 2 ? "bg-tinta text-white" : i === 2 ? "bg-marca text-tinta" : "bg-linha"}`}
-              >
-                {i < 2 ? <Icone d={ICONES.visto} className="size-3" /> : i + 1}
-              </span>
-              <span className={i === 2 ? "text-tinta" : "hidden sm:inline"}>{etapa}</span>
-              {i < 3 && <span className={`h-0.5 flex-1 rounded ${i < 2 ? "bg-tinta" : "bg-linha"}`} />}
+        <div className="grid grid-cols-4 gap-1.5 px-5 pt-4 text-[11px] text-subtle">
+          {["Consulta", "Dia", "Horário", "Dados"].map((etapa, i) => (
+            <span key={etapa} className={`grid gap-1.5 ${i === 2 ? "font-semibold text-ink" : ""}`}>
+              <span className={`h-[3px] rounded-full ${i <= 2 ? "bg-accent" : "bg-line-soft"}`} />
+              {etapa}
             </span>
           ))}
         </div>
         <div className="grid gap-4 p-5">
-          <div className="grid">
-            <LinhaPreco nome="Corte" duracao="45 min" preco="R$ 60,00" />
-            <LinhaPreco nome="Corte + barba" duracao="75 min" preco="R$ 90,00" ativo />
-            <LinhaPreco nome="Barba" duracao="30 min" preco="R$ 40,00" />
+          <div className="grid gap-1">
+            <LinhaPreco nome="Primeira consulta" duracao="50 min" preco="R$ 200,00" />
+            <LinhaPreco nome="Retorno" duracao="30 min" preco="R$ 120,00" ativo />
+            <LinhaPreco nome="Sessão" duracao="50 min" preco="R$ 150,00" />
           </div>
           <div>
-            <p className="text-xs font-semibold text-apagado">Sábado, 13 de dezembro</p>
+            <p className="text-xs font-medium text-muted">Terça, 15 de dezembro</p>
             <div className="mt-2 grid grid-cols-4 gap-1.5">
-              {["09:00", "09:45", "10:30", "11:15", "13:00", "13:45", "14:30", "15:15"].map((h) => (
+              {HORARIOS.map((h) => (
                 <span
                   key={h}
-                  className={`rounded-lg py-1.5 text-center text-xs font-semibold tabular-nums ${h === "10:30" ? "bg-marca text-tinta" : "bg-fundo text-apagado ring-1 ring-linha"}`}
+                  className={`rounded-md border py-1.5 text-center text-xs font-medium tabular-nums ${
+                    h === ESCOLHIDO ? "border-accent bg-accent-soft font-semibold text-accent ring-[0.5px] ring-accent" : "border-line"
+                  }`}
                 >
                   {h}
                 </span>
               ))}
             </div>
           </div>
-          <p className="rounded-xl bg-tinta py-3 text-center text-sm font-bold text-white">Reservar e pagar sinal de R$ 20,00</p>
+          <div className="grid gap-2">
+            <p className="flex items-center justify-center gap-2 rounded-lg bg-accent py-3 text-center text-sm font-medium text-on-accent">
+              <IconePix className="size-4" />
+              Reservar e pagar sinal de R$ 40,00
+            </p>
+            <p className="text-center text-xs text-subtle">O sinal é descontado do valor da consulta.</p>
+          </div>
         </div>
       </Moldura>
-
-      <div className="absolute -right-2 -top-6 hidden sm:flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-tinta/20 ring-1 ring-linha sm:-right-8">
-        <span className="grid size-9 place-items-center rounded-full bg-pix-suave text-pix-forte">
-          <IconePix />
-        </span>
-        <div>
-          <p className="text-xs text-apagado">Pix recebido</p>
-          <p className="text-sm font-bold">+ R$ 20,00</p>
-        </div>
-      </div>
     </div>
   );
 }
 
 const INDICADORES = [
-  { rotulo: "Hoje", valor: "6", detalhe: "atendimentos", destaque: true },
+  { rotulo: "Hoje", valor: "6", detalhe: "consultas" },
   { rotulo: "Próximos 7 dias", valor: "23", detalhe: "reservas na agenda" },
-  { rotulo: "Sinais recebidos", valor: "R$ 140,00", detalhe: "em 7 confirmadas" },
-  { rotulo: "No atendimento", valor: "R$ 410,00", detalhe: "a receber no balcão" },
+  { rotulo: "Sinais recebidos", valor: "R$ 280", detalhe: "em 7 confirmadas" },
+  { rotulo: "No atendimento", valor: "R$ 760", detalhe: "a receber" },
 ];
 
-const ATENDIMENTOS = [
-  { hora: "09:00", nome: "Rafael M.", servico: "Corte", status: "Confirmada" },
-  { hora: "10:30", nome: "Bruno S.", servico: "Corte + barba", status: "Confirmada" },
-  { hora: "11:15", nome: "Lucas A.", servico: "Barba", status: "Aguardando Pix" },
+const CONSULTAS = [
+  { hora: "09:00", nome: "Mariana C.", consulta: "Primeira consulta", status: "Confirmada" },
+  { hora: "10:00", nome: "Paulo R.", consulta: "Retorno", status: "Confirmada" },
+  { hora: "11:00", nome: "Júlia F.", consulta: "Sessão", status: "Aguardando Pix" },
 ];
 
 export function PreviaPainel({ compacta = false }: { compacta?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-lg" aria-hidden>
       <Moldura className="p-4 sm:p-5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-titulo text-lg font-bold">Agenda</p>
-            <p className="text-xs text-apagado">segunda-feira, 8 de dezembro</p>
+            <p className="font-titulo text-lg font-semibold tracking-[-0.02em]">Agenda</p>
+            <p className="text-xs text-subtle">segunda-feira, 8 de dezembro</p>
           </div>
-          <span className="rounded-full bg-fundo px-3 py-1 text-xs font-semibold text-apagado ring-1 ring-linha">Studio Exemplo</span>
+          <span className="pilula border border-line-input text-muted">Consultório Exemplo</span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {INDICADORES.map((i) => (
-            <div key={i.rotulo} className={`rounded-2xl p-3 ${i.destaque ? "bg-marca text-tinta" : "bg-fundo ring-1 ring-linha"}`}>
-              <p className={`text-[11px] font-semibold ${i.destaque ? "text-tinta/75" : "text-apagado"}`}>{i.rotulo}</p>
-              <p className="mt-0.5 font-titulo text-lg font-bold tabular-nums">{i.valor}</p>
-              <p className={`text-[11px] ${i.destaque ? "text-tinta/75" : "text-apagado"}`}>{i.detalhe}</p>
+            <div key={i.rotulo} className="rounded-xl border border-line p-3">
+              <p className="text-[11px] text-subtle">{i.rotulo}</p>
+              <p className="mt-0.5 font-titulo text-lg font-semibold tabular-nums">{i.valor}</p>
+              <p className="text-[11px] text-subtle">{i.detalhe}</p>
             </div>
           ))}
         </div>
         {!compacta && (
           <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px]">
             {["hoje", "ter", "qua", "qui", "sex", "sáb", "dom"].map((d, i) => (
-              <span
-                key={d}
-                className={`rounded-lg py-1.5 font-semibold ${i === 0 ? "bg-tinta text-white" : "bg-white text-apagado ring-1 ring-linha"}`}
-              >
+              <span key={d} className={`rounded-md py-1.5 ${i === 0 ? "bg-ink font-semibold text-white" : "bg-surface-subtle text-muted"}`}>
                 {d}
               </span>
             ))}
           </div>
         )}
-        <ul className="mt-3 grid gap-1.5">
-          {ATENDIMENTOS.map((a) => (
-            <li key={a.hora} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-linha">
-              <span className="font-titulo text-xs font-bold tabular-nums">{a.hora}</span>
+        <ul className="mt-3 flex flex-col divide-y divide-line-soft rounded-xl border border-line">
+          {CONSULTAS.map((c) => (
+            <li key={c.hora} className="flex items-center gap-3 px-3 py-2.5 text-sm">
+              <span className="text-xs font-semibold tabular-nums">{c.hora}</span>
               <span className="min-w-0 flex-1 truncate">
-                <span className="font-semibold">{a.nome}</span> <span className="text-apagado">{a.servico}</span>
+                {c.nome} <span className="text-subtle">· {c.consulta}</span>
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${a.status === "Confirmada" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}
+                className={`pilula px-2 py-0.5 text-[10px] ${c.status === "Confirmada" ? "bg-success-bg text-success-fg" : "bg-warning-bg text-warning-fg"}`}
               >
-                {a.status}
+                {c.status}
               </span>
             </li>
           ))}
@@ -164,48 +159,38 @@ export function PreviaPainel({ compacta = false }: { compacta?: boolean }) {
   );
 }
 
-function Balao({ de, children }: { de: "cliente" | "ia"; children: React.ReactNode }) {
-  const cliente = de === "cliente";
-  return (
-    <div className={`flex ${cliente ? "justify-end" : "justify-start"}`}>
-      <p
-        className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-sm leading-snug shadow-sm ${cliente ? "rounded-br-md bg-[#d9fdd3]" : "rounded-bl-md bg-white"}`}
-      >
-        {children}
-      </p>
-    </div>
-  );
-}
+/** Mensagens de exemplo: do paciente (claras, à direita) e da IA (escuras, à esquerda). */
+const CONVERSA = [
+  { de: "paciente", texto: "Oi! Tem horário para retorno amanhã?" },
+  { de: "ia", texto: "Tenho sim. Amanhã estão livres 9:00, 10:30 e 15:30. Qual fica melhor?" },
+  { de: "paciente", texto: "10:30" },
+  { de: "ia", texto: "Fechado! Para segurar o horário, o sinal é de R$ 40,00." },
+] as const;
 
+/** A conversa fica sobre a faixa escura: cartão em dark-surface, com todos os textos acima de 4.5:1. */
 export function ConversaIA() {
   return (
-    <div className="mx-auto w-full max-w-sm" aria-hidden>
-      <Moldura>
-        <div className="flex items-center gap-3 bg-tinta px-4 py-3 text-white">
-          <span className="grid size-9 place-items-center rounded-full bg-marca font-titulo text-xs font-extrabold text-tinta">SE</span>
-          <div className="flex-1">
-            <p className="text-sm font-bold leading-tight">Studio Exemplo</p>
-            <p className="text-[11px] text-white/60">respondido pela Marcaí IA</p>
-          </div>
-          <IconeWhatsapp className="size-5 text-white/70" />
+    <div className="mx-auto w-full max-w-md" aria-hidden>
+      <div className="flex flex-col gap-2.5 rounded-[20px] border border-dark-line bg-dark-surface p-5 text-sm text-dark-text">
+        <div className="flex flex-col border-b border-dark-line pb-3 leading-snug">
+          <span className="font-semibold">Consultório Exemplo</span>
+          <span className="text-xs text-[#a8a29e]">respondido pela Marcaí IA</span>
         </div>
-        <div className="grid gap-2 bg-[#efe7dd] p-4">
-          <Balao de="cliente">Oi! Tem horário pra corte amanhã?</Balao>
-          <Balao de="ia">Tenho sim. Amanhã estão livres 9:00, 10:30 e 15:15. Qual fica melhor?</Balao>
-          <Balao de="cliente">10:30</Balao>
-          <div className="flex justify-start">
-            <div className="max-w-[82%] rounded-2xl rounded-bl-md bg-white p-3 text-sm shadow-sm">
-              <p>Fechado! Para segurar o horário, o sinal é de R$ 20,00:</p>
-              <p className="mt-2 flex items-center gap-2 rounded-xl bg-pix-suave px-3 py-2 font-semibold text-pix-forte">
-                <IconePix className="size-4" /> Pix copia e cola
-              </p>
-            </div>
-          </div>
-          <p className="mx-auto mt-1 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-tinta">
-            <Icone d={ICONES.visto} className="size-3.5 text-pix-forte" /> Reserva confirmada: amanhã, 10:30
+        {CONVERSA.map((m) => (
+          <p
+            key={m.texto}
+            className={`max-w-[80%] rounded-[14px] px-3.5 py-2.5 leading-snug ${
+              m.de === "paciente" ? "self-end bg-dark-text text-ink" : "self-start bg-dark-line text-dark-text"
+            }`}
+          >
+            {m.texto}
           </p>
-        </div>
-      </Moldura>
+        ))}
+        <p className="flex items-center gap-2 self-start rounded-[14px] bg-dark-line px-3.5 py-2.5 font-medium">
+          <IconePix className="size-4" /> Pix copia e cola
+        </p>
+        <p className="self-center rounded-full border border-[#57534e] px-3 py-1 text-[13px] text-dark-muted">Reserva confirmada: amanhã, 10:30</p>
+      </div>
     </div>
   );
 }

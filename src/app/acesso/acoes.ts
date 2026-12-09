@@ -24,7 +24,7 @@ export async function acaoCadastrar(anterior: EstadoFormulario, f: FormData): Pr
   redirect("/painel/servicos?novo=1");
 }
 
-/** Entra direto no Studio Exemplo, completando antes a agenda de hoje e dos próximos dias. */
+/** Entra direto no Consultório Exemplo, completando antes a agenda de hoje e dos próximos dias. */
 export async function acaoEntrarDemonstracao() {
   try {
     await garantirDemonstracao();
